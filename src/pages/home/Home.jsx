@@ -8,10 +8,11 @@ return <>
 <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: '100vh' , bgcolor: 'background.default' , pt:20,px:5 }}>
 
   <Typography variant="h4" component="h1" gutterBottom sx={{ fontWeight: 600, fontSize: '24px' }}>
-    Home
+    Home??
   </Typography>       
   <Categories/>
   <Products/>
+
     </Box>
 
   </>
