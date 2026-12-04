@@ -1,6 +1,6 @@
 import axios from "axios";
 import { UseAuthStore } from "../store/UseAuthStore";
-
+import { useLanguageStore } from "../store/languageStore";
 
 const AuthAxiosInsnatce =axios.create({
     baseURL : import.meta.env.VITE_BASEURL,
@@ -11,15 +11,12 @@ const AuthAxiosInsnatce =axios.create({
 });
 AuthAxiosInsnatce.interceptors.request.use((config)=>{
     const token = UseAuthStore.getState().Token;
-
     if(token){
         config.headers.Authorization=`Bearer ${token}`;
     }
-    return config; },
-    (error) => {
-        return Promise.reject(error);
-    }
-
+    config.headers["Accept-Language"] = useLanguageStore.getState().language;
+    return config; 
+}
 )
 
 export default AuthAxiosInsnatce; 

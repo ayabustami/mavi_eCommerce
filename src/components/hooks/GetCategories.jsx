@@ -1,54 +1,17 @@
 
 import AxiosInsnatce from '../../api/AxiosInstance';
 import { useQuery } from '@tanstack/react-query';
+import { useLanguageStore } from '../../store/languageStore';
 
-/*export default function useCategories() {
-    const [categories, setCategories] = useState([]);
-    const [isLoading, setIsLoading] = useState(false);
-    const [error, setError] = useState(null);
-
-    const getCategories = async () => {
-        setIsLoading(true);
-        setError(null);
-
-        try {
-        const response = await axios.get('https://knowledgeshop.runasp.net/api/Categories',{
-            headers: {
-                "accept-language": "en"
-            }
-            }
-        );
-
-        setCategories(response.data.response.data);
-
-        } catch (err)
-        {
-        setError(err.response?.data?.message || "Something went wrong");
-        }
-        finally {
-        setIsLoading(false);
-        }
-    };
-
-    useEffect(() => {
-        getCategories();
-    }, []);
-
-    return {
-        categories,
-        isLoading,
-        error
-    };
-    }*/
 export default function useCategories() {
-
+    const language = useLanguageStore((state) => state.language);
     const getCategories = async () => {
             const response= await AxiosInsnatce.get(`Categories`);
 
             return response.data.response.data;
         }
     const {data , isLoading, error} = useQuery({
-        queryKey: ['categories'],
+        queryKey: ['categories',language],
         queryFn: getCategories,
         staleTime: 1000 * 60 * 15
     }); 

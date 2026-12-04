@@ -1,0 +1,4 @@
+{
+  "nav": { "home": "الرئيسية", "cart": "السلة", "login": "تسجيل الدخول", "register": "إنشاء حساب", "logout": "تسجيل الخروج" },
+  "categories": { "title": "التصنيفات" ,"shopBycategories":"تسوق حسب التصنيفات"}
+}

@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import {  Button ,AppBar, Box, Container, IconButton, Typography ,Toolbar,Stack} from '@mui/material'
 import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder'
 import ShoppingBagOutlinedIcon from '@mui/icons-material/ShoppingBagOutlined'
@@ -13,10 +12,16 @@ import { UseAuthStore } from '../../store/UseAuthStore';
 import { UseThemeStore } from '../../store/UseThemeStore';
 import DarkModeIcone from '@mui/icons-material/DarkMode';
 import LightModeOutlinedIcon from '@mui/icons-material/LightModeOutlined'
+import { useTranslation } from "react-i18next";
+import { useLanguageStore } from "../../store/languageStore";
 
  
 
 export default function Header() {
+  const { t } = useTranslation();
+  const language = useLanguageStore((state) => state.language);
+  const toggleLanguage = useLanguageStore((state) => state.toggleLanguage);
+
   const token = UseAuthStore((state) => state.Token);
   const logout = UseAuthStore((state) => state.logout);
 
@@ -51,6 +56,9 @@ export default function Header() {
               <IconButton onClick={toggleMode}>
                 {mode === 'dark' ? <LightModeOutlinedIcon /> : <DarkModeIcone />}
               </IconButton>
+              <Button onClick={toggleLanguage}>
+                {language === "en" ? "العربية" : "English"}
+              </Button>
               {token ? (
                 <Stack direction="row" spacing={1.25}  sx={{alignItems : 'center' ,pt:1,pl: 2, ml: 1, borderLeft: '1px solid', borderColor: 'divider', textDecoration: 'none', color: 'text.primary' }}>
                   <AccountCircleIcon  sx={{ width: 25, height: 25 ,color: 'text.primary' }} />
