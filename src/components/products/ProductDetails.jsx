@@ -2,11 +2,10 @@
 import {  useNavigate, useParams } from 'react-router';
 import useProductDetails from '../hooks/GetProductDetails';
 import {Box,Paper, Grid, Typography, CircularProgress, Alert, Rating, Button, Divider, Chip, Stack } from '@mui/material';
-import { ShoppingCart } from '@mui/icons-material';
 import ReviewsItem from './ReviewsItem';
 import UseAddToCart from '../hooks/UseAddToCart';
 import { UseAuthStore } from '../../store/UseAuthStore'
-import { ToastContainer, toast } from 'react-toastify';
+import {  toast } from 'react-toastify';
 import { useState } from 'react'
 import ShoppingBagOutlinedIcon from '@mui/icons-material/ShoppingBagOutlined'
 import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder'
@@ -26,9 +25,7 @@ export default function ProductDetails() {
     const [quantity, setQuantity] = useState(1)
     const navigate = useNavigate();
     const { product, isLoading, error } = useProductDetails(id);
-    const inStock=product.quantity >0;
-    const total = (Number(product.price) * quantity).toFixed(2);
-
+ 
     const { mutate: addToCart, isPending } = UseAddToCart();
 
     
@@ -96,57 +93,8 @@ export default function ProductDetails() {
                     </Box>
                 </Grid>
 
-                <Grid size={{ xs: 12, md: 5 }}>
-                    <Paper sx={{ p: 6, borderRadius: 4 }}>
-                        <Typography variant="h2" >{product.name}</Typography>
-                    <Stack direction="row" sx= {{alignItems:"center",gap:1, mt:2 }}>
-                        <Rating value={product.rate || 0} readOnly size="small" precision={0.5}/>
-                        <Typography color="primary" variant="caption">
-                            ({product.reviews?.length || 0} {t('product.reviews')})
-                        </Typography>
-                    </Stack>
-                    <Typography variant="h2" color="primary" sx={{ mt: 3 }}>
-                        ${product.price}
-                    </Typography>
-                    <Chip size="small" sx={{ mt: 2 }} label={inStock ? t('product.inStock') : t('product.outOfStock')}
-                            color={inStock  ?"success":"error"}>
-                    </Chip>
-                    <Typography variant="body2" sx={{color:"text.secondary",  mt:3}}>{product.description}</Typography>
-                    
-                    <Divider sx={{ my: 4 }} />
-                    <Stack direction="row" sx={{ alignItems: 'center', justifyContent: 'space-between' }}>
-                        <Typography variant="caption" color="text.secondary">
-                        {t('product.quantity')}
-                        </Typography>
-                        <Box sx={{ display: 'flex', alignItems: 'center', border: 1, borderColor: 'divider', borderRadius: 1 }}>
-                            <IconButton size="small" onClick={() => setQuantity(quantity - 1)} disabled={quantity <= 1}>
-                                <RemoveIcon fontSize="small" />
-                            </IconButton>
-                            <Typography sx={{ px: 2 }}>{quantity}</Typography>
-                            <IconButton  size="small"  onClick={() => setQuantity(quantity + 1)}  disabled={quantity >= product.quantity}>
-                                <AddIcon fontSize="small" />
-                            </IconButton>
-                            </Box>
-                    </Stack>
-
-                  {inStock && product.quantity <= 10 && ( 
-                    <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 1 }}>
-                        {t('product.onlyLeft', { count: product.quantity })}
-                    </Typography>           
-                    )}
-                    <Stack direction="row" spacing={2} sx={{ mt: 4 }}>
-                        <Button  variant="contained" size="large" disabled={!inStock || isPending} onClick={handleAddToCart}  startIcon={<ShoppingBagOutlinedIcon />} sx={{ flex: 1 }}>
-                            {t('product.addToCart')} • ${total}
-                        </Button>
-                        <IconButton sx={{ border: 1, borderColor: 'divider', borderRadius: 2 }}>
-                            <FavoriteBorderIcon />
-                        </IconButton>
-                    </Stack>
-                   </Paper>
-                </Grid>
             </Grid>   
-            <ReviewsItem  reviews={product.reviews}/>
-        </Box>
+         </Box>
     </Box>
                 
         </>
