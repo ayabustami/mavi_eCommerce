@@ -93,8 +93,9 @@ export default function ProductDetails() {
                     </Box>
                 </Grid>
 
+              
             </Grid>   
-         </Box>
+        </Box>
     </Box>
                 
         </>
