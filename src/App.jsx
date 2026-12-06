@@ -21,6 +21,8 @@ function App() {
   
   useEffect(() => {
   i18n.changeLanguage(language);
+  document.dir = language === 'ar' ? 'rtl' : 'ltr';
+  document.documentElement.lang = language
   }, [language]);
 
 
