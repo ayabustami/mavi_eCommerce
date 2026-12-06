@@ -13,6 +13,13 @@
     "guarantee": "ضمان الحرفية الأصيلة",
     "searchPlaceholder": "ابحث ..."
   },
+  "product": {
+    "viewAll": "عرض جميع المنتجات",
+    "addToCart": "أضف إلى السلة",
+    "addToWishlist": "أضف إلى المفضلة",
+    "addedToCart": "تمت إضافة المنتج إلى السلة!",
+    "loginFirst": "الرجاء تسجيل الدخول أولاً"
+    },
   "categories": { "title": "التصنيفات" ,"shopBycategories":"تسوق حسب التصنيفات"}, 
   "hero": {
     "badge": "إطلاق متجر إلكتروني مختار بعناية لعام 2024",

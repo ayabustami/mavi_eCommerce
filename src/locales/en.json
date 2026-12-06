@@ -14,6 +14,13 @@
     "guarantee": "Authentic Artistry Guarantee",
     "searchPlaceholder": "Search ..."
   },
+  "product": {
+    "viewAll": "View All Products",
+    "addToCart": "Add to Cart",
+    "addToWishlist": "Add to wishlist",
+    "addedToCart": "Product Added to Cart!",
+    "loginFirst": "Please login first"
+    },
   "categories": { "title": "Categories","shopBycategories":"Shop By Categories" },
   "hero": {
     "badge": "Curated 2024 Marketplace Launch",
