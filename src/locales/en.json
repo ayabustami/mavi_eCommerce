@@ -1,5 +1,15 @@
 {
   "nav": { "home": "Home", "cart": "Cart", "login": "Login", "register": "Register", "logout": "Logout" },
-  "categories": { "title": "Categories","shopBycategories":"Shop By Categories"
- }
+  "categories": { "title": "Categories","shopBycategories":"Shop By Categories" },
+  "hero": {
+    "badge": "Curated 2024 Marketplace Launch",
+    "title": "Mindfully Curated Living & Daily Essentials",
+    "description": "Discover premium quality essentials, handcrafted homeware, and everyday luxuries designed for modern living.",
+    "shopNow": "Shop Now",
+    "browseCategories": "Browse Categories",
+    "curatedGoods": "Curated Goods",
+    "verifiedMakers": "Verified Makers",
+    "mindfulReturns": "Mindful Returns",
+    "returnsValue": "30-Day"
+  }
 }
