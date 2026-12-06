@@ -15,7 +15,7 @@ const navLinkSx = {
   '&.active, &.current': { color: 'primary.main', borderBottomColor: 'primary.main' },
 }
 const navLinkSxun = {
-  color: 'black',
+  color: 'text.secondary',
   borderRadius: 0,
   py: 1.75,
   px: 0.5,
