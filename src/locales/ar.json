@@ -1,5 +1,18 @@
-{
-  "nav": { "home": "الرئيسية", "cart": "السلة", "login": "تسجيل الدخول", "register": "إنشاء حساب", "logout": "تسجيل الخروج" },
+{ "Header":{
+    "logout": "تسجيل الخروج",
+    "signIn": "تسجيل الدخول",
+    "signUp": "إنشاء حساب"
+  },
+   "nav": {
+    "home": "الرئيسية",
+    "cart": "السلة",
+    "wishlist": "المفضلة",
+    "shopAll": "تسوق الكل",
+    "categories": "التصنيفات",
+    "freeShipping": "شحن مجاني للطلبات فوق 150$",
+    "guarantee": "ضمان الحرفية الأصيلة",
+    "searchPlaceholder": "ابحث ..."
+  },
   "categories": { "title": "التصنيفات" ,"shopBycategories":"تسوق حسب التصنيفات"}, 
   "hero": {
     "badge": "إطلاق متجر إلكتروني مختار بعناية لعام 2024",

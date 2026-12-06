@@ -66,16 +66,16 @@ export default function Header() {
                     Test User
                   </Typography>
                   <Button color="inherit" size="small" onClick={logout} startIcon={<LogoutIcon />} >
-                    Logout
+                    {t('Header.logout')}
                   </Button>
                 </Stack>):
                 (
                 <Stack direction="row"  spacing={1}  sx={{alignItems : 'center' , ml: 1 }}>
                       <Button component={Link} color="inherit" to="/auth/login">
-                        Sign In
+                        {t('Header.signIn')}
                       </Button>
                       <Button component={Link} variant="contained" to="/auth/register">
-                        Sign Up
+                        {t('Header.signUp')}
                       </Button>
                 </Stack>
                   )}

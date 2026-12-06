@@ -1,5 +1,19 @@
 {
-  "nav": { "home": "Home", "cart": "Cart", "login": "Login", "register": "Register", "logout": "Logout" },
+  "Header":{
+    "signIn":"Sign In",
+    "signUp":"Sign Up",
+    "logout":"Logout"
+  },
+   "nav": {
+    "home": "Home",
+    "cart": "Cart",
+    "wishlist": "Wishlist",
+    "shopAll": "Shop All",
+    "categories": "Categories",
+    "freeShipping": "Complimentary shipping over $150",
+    "guarantee": "Authentic Artistry Guarantee",
+    "searchPlaceholder": "Search ..."
+  },
   "categories": { "title": "Categories","shopBycategories":"Shop By Categories" },
   "hero": {
     "badge": "Curated 2024 Marketplace Launch",
