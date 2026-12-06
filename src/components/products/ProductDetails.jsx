@@ -1,28 +1,22 @@
 
 import {  useNavigate, useParams } from 'react-router';
 import useProductDetails from '../hooks/GetProductDetails';
-import {Box,Paper, Grid, Typography, CircularProgress, Alert, Rating, Button, Divider, Chip, Stack } from '@mui/material';
-import ReviewsItem from './ReviewsItem';
+import {Box, Grid, Typography, CircularProgress, Alert, Stack } from '@mui/material';
 import UseAddToCart from '../hooks/UseAddToCart';
 import { UseAuthStore } from '../../store/UseAuthStore'
 import {  toast } from 'react-toastify';
 import { useState } from 'react'
-import ShoppingBagOutlinedIcon from '@mui/icons-material/ShoppingBagOutlined'
-import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder'
-import AddIcon from '@mui/icons-material/Add'
-import RemoveIcon from '@mui/icons-material/Remove'
+
 import LocalShippingOutlinedIcon from '@mui/icons-material/LocalShippingOutlined'
 import VerifiedOutlinedIcon from '@mui/icons-material/VerifiedOutlined'
 import AutorenewIcon from '@mui/icons-material/Autorenew'
 import { useTranslation } from 'react-i18next'
-import IconButton from '@mui/material/IconButton';
 
 export default function ProductDetails() {
 
     const { id } = useParams();
     const { t } = useTranslation(); 
     const token = UseAuthStore((state)=>state.Token);
-    const [quantity, setQuantity] = useState(1)
     const navigate = useNavigate();
     const { product, isLoading, error } = useProductDetails(id);
  
