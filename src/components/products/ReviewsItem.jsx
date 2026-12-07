@@ -21,11 +21,11 @@ export default function ReviewsItem({ reviews = [], rate = 0 } ) {
     })
     return <>
             <Box sx={{ mt: 10 }}>
-                <Typography variant="caption" color="primary">{t('product.CustomerFeedback')}</Typography>
-                <Typography variant="h2"  mb={4}>{t('product.verifiedPurchases')}</Typography>
+                <Typography variant="caption" color="primary">{t('product.customerFeedback')}</Typography>
+                <Typography variant="h2" sx={{ mb: 4 }}>{t('product.verifiedPurchase')}</Typography>
 
             <Grid container spacing={4}>
-                    <Grid item xs={12} md={4}>
+                <Grid size={{ xs: 12, md: 4 }}>
                         <Paper sx={{ p: 5, borderRadius: 4 }}>
                             <Stack direction="row" sx={{ alignItems: 'center', gap: 2}}>
                                 <Typography variant="h1">{Number(rate || 0).toFixed(1)}</Typography>

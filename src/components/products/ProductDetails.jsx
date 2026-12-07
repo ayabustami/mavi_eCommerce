@@ -150,7 +150,7 @@ export default function ProductDetails() {
 
 
             </Grid>   
-            <ReviewsItem  reviews={product.reviews } />
+            <ReviewsItem  reviews={product.reviews } rate={product.rate} />
 
          </Box>
     </Box>

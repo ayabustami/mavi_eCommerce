@@ -32,7 +32,19 @@
     "authenticCraft": "حرفة أصيلة",
     "authenticCraftText": "صناعة يدوية",
     "returns": "إرجاع خلال 30 يوم",
-    "returnsText": "سياسة بدون متاعب"
+    "returnsText": "سياسة بدون متاعب",
+    "customerFeedback": "آراء العملاء",
+    "verifiedReviews": "تقييمات موثقة للمنتج",
+    "writeReview": "اكتب تقييماً",
+    "basedOn": "بناءً على {{count}} طلب موثق",
+    "overallRating": "التقييم العام",
+    "reviewTitle": "عنوان التقييم",
+    "reviewPlaceholder": "لخّص انطباعك في جملة...",
+    "comment": "التعليق التفصيلي",
+    "commentPlaceholder": "كيف وجدت المنتج في الاستخدام اليومي؟",
+    "submitReview": "إرسال التقييم",
+    "verifiedPurchase": "شراء موثق",
+    "noReviews": "لا توجد تقييمات بعد"
     },
   "categories": { "title": "التصنيفات" ,"shopBycategories":"تسوق حسب التصنيفات"}, 
   "hero": {

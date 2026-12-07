@@ -34,7 +34,19 @@
     "authenticCraft": "Authentic Craft",
     "authenticCraftText": "Wheel-thrown batch",
     "returns": "30-Day Return",
-    "returnsText": "Mark-Free policy"
+    "returnsText": "Mark-Free policy",
+    "customerFeedback": "Customer Feedback",
+    "verifiedReviews": "Verified Product Reviews",
+    "writeReview": "Write a Review",
+    "basedOn": "Based on {{count}} verified orders",
+    "overallRating": "Overall Rating",
+    "reviewTitle": "Review Headline",
+    "reviewPlaceholder": "Sum up your impression in a sentence...",
+    "comment": "Detailed Comment",
+    "commentPlaceholder": "How does the product feel in daily use?",
+    "submitReview": "Submit Review",
+    "verifiedPurchase": "Verified Purchase",
+    "noReviews": "No reviews yet"
   
     },
   "categories": { "title": "Categories","shopBycategories":"Shop By Categories" },
