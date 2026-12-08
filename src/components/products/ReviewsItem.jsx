@@ -24,9 +24,9 @@ export default function ReviewsItem({ reviews = [], rate = 0 } ) {
                 <Typography variant="caption" color="primary">{t('product.customerFeedback')}</Typography>
                 <Typography variant="h2" sx={{ mb: 4 }}>{t('product.verifiedPurchase')}</Typography>
 
-            <Grid container spacing={4}>
-                <Grid size={{ xs: 12, md: 4 }}>
-                        <Paper sx={{ p: 5, borderRadius: 4 }}>
+            <Grid container spacing={4} sx={{alignItems: 'stretch'}}>
+                <Grid size={{ xs: 12, md: 4 }} >
+                        <Paper sx={{ p: 5, borderRadius: 4 ,height: '100%'}}>
                             <Stack direction="row" sx={{ alignItems: 'center', gap: 2}}>
                                 <Typography variant="h1">{Number(rate || 0).toFixed(1)}</Typography>
                                 <Rating value={Number(rate || 0)} readOnly size="small" precision={0.5} />
