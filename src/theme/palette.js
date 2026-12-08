@@ -24,6 +24,13 @@ export const lightPalette = {
   warning: { main: '#E9B44C' },
   success: { main: '#2F9E6E' },
   divider: '#E1E8EC',
+  footer: {
+    background: '#14343D',
+    heading: '#FFFFFF',
+    text: '#CDEEF9',
+    muted: '#BDC9CA',
+    divider: 'rgba(218, 245, 255, 0.12)',
+  }
 }
 
 export const darkPalette = {
@@ -51,4 +58,11 @@ export const darkPalette = {
   warning: { main: '#F0C566' },
   success: { main: '#4CC794' },
   divider: '#243A43',
+   footer: {
+    background: '#0e2028',
+    heading: '#DAF5FF',
+    text: '#CDEEF9',
+    muted: '#BDC9CA',
+    divider: 'rgba(230, 242, 245, 0.12)',
+  }
 }
