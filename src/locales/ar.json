@@ -44,7 +44,11 @@
     "commentPlaceholder": "كيف وجدت المنتج في الاستخدام اليومي؟",
     "submitReview": "إرسال التقييم",
     "verifiedPurchase": "شراء موثق",
-    "noReviews": "لا توجد تقييمات بعد"
+    "noReviews": "لا توجد تقييمات بعد",
+    "curatedPairings": "اقتراحات منتقاة",
+    "completeSanctuary": "أكمل أجواء صباحك",
+    "previous": "السابق",
+    "next": "التالي"
     },
   "categories": { "title": "التصنيفات" ,"shopBycategories":"تسوق حسب التصنيفات"}, 
   "hero": {

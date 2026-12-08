@@ -18,6 +18,7 @@ import VerifiedOutlinedIcon from '@mui/icons-material/VerifiedOutlined'
 import AutorenewIcon from '@mui/icons-material/Autorenew'
 import { useTranslation } from 'react-i18next'
 import ReviewsItem from './ReviewsItem';
+import RelatedProducts from '../relatedProducts/RelatedProducts';
 
 
 export default function ProductDetails() {
@@ -151,6 +152,7 @@ export default function ProductDetails() {
 
             </Grid>   
             <ReviewsItem  reviews={product.reviews } rate={product.rate} />
+            <RelatedProducts />
 
          </Box>
     </Box>

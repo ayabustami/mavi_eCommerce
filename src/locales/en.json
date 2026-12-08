@@ -46,7 +46,11 @@
     "commentPlaceholder": "How does the product feel in daily use?",
     "submitReview": "Submit Review",
     "verifiedPurchase": "Verified Purchase",
-    "noReviews": "No reviews yet"
+    "noReviews": "No reviews yet",
+    "curatedPairings": "Curated Pairings",
+    "completeSanctuary": "Complete Your Morning Sanctuary",
+    "previous": "Previous",
+    "next": "Next"
   
     },
   "categories": { "title": "Categories","shopBycategories":"Shop By Categories" },
