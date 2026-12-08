@@ -3,52 +3,49 @@ import LanguageIcon from '@mui/icons-material/Language'
 import MailOutlinedIcon from '@mui/icons-material/MailOutlined'
 import ShareOutlinedIcon from '@mui/icons-material/ShareOutlined'
 import Logo from '../../logo/WhiteLogo'
+import { useTranslation } from 'react-i18next'
+
 const BG = '#14343D'
 const TEXT = '#CDEEF9'
-const ref = '#BDC9CA'
+const ref = '#BDC9CA' 
 
-const COLUMNS = [
-    {
-        title: 'Shop All Collections',
-        links: ['Living & Home', 'Fashion & Fragrance', 'Ceramics & Dining', 'Bedding & Linens', 'Special Deals'],
-    },
-    {
-        title: 'Account & Support',
-        links: ['Order Tracking', 'Returns & Refunds', 'Shipping Policy', 'FAQ & Help Center', 'Artisan Portal'],
-    },
-    {
-        title: 'Editorial & Brand',
-        links: ['About mavı', 'Sustainability & Quality', 'Editorial Journal', 'Careers', 'Privacy & Terms'],
-    },
-]
 
-const BOTTOM_LINKS = ['Privacy Notice', 'Terms of Service', 'Cookie Preferences']
+
+
+export default function MainFooter() {
+const { t } = useTranslation()
+
+const BOTTOM_LINKS = [t('footer.bottom.0'), t('footer.bottom.1'), t('footer.bottom.2')]
 
 const SOCIALS = [
     { label: 'Website', icon: <LanguageIcon /> },
     { label: 'Email', icon: <MailOutlinedIcon /> },
     { label: 'Share', icon: <ShareOutlinedIcon /> },
 ]
-
-
-export default function MainFooter() {
-    return (
+const COLUMNS = [
+    {
+        title: t('footer.shopTitle'),
+        links: [t('footer.shop.0'), t('footer.shop.1'), t('footer.shop.2'), t('footer.shop.3'), t('footer.shop.4')],
+    },
+    {
+        title: t('footer.supportTitle'),
+        links: [t('footer.support.0'), t('footer.support.1'), t('footer.support.2'), t('footer.support.3'), t('footer.support.4')],
+    },
+    {
+        title: t('footer.brandTitle'),
+        links: [t('footer.brand.0'), t('footer.brand.1'), t('footer.brand.2'), t('footer.brand.3'), t('footer.brand.4')],
+    },
+]
+    return <>
         <Box component="footer" sx={{ bgcolor: BG, color: TEXT, mt: 'auto' }}>
         <Container maxWidth="xl">
             <Box
-            sx={{
-                display: 'grid',
-                gap: { xs: 4, md: 5 },
-                py: { xs: 5, md: 7 },
-                gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr', md: '1.4fr 1fr 1fr 1fr' },
-            }}
-            >
+            sx={{ display: 'grid', gap: { xs: 4, md: 5 }, py: { xs: 5, md: 7 }, gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr', md: '1.4fr 1fr 1fr 1fr' }}} >
 
             <Box spacing={3}  sx={{ alignItems:"flex-start", maxWidth: 320 }}>
                 <Logo color="#fff" />
                 <Typography variant="body2" sx={{ opacity: 0.85, lineHeight: '24px' }}>
-                A tranquil digital marketplace connecting conscious connoisseurs with refined artisan wares,
-                timeless homeware, and sustainable coastal luxuries.
+                        {t('footer.description')}
                 </Typography>
                 <Box direction="row" spacing={1}>
                 {SOCIALS.map(({ label, icon }) => (
@@ -79,19 +76,9 @@ export default function MainFooter() {
         </Container>
 
         <Box sx={{ borderTop: '1px solid rgba(218, 245, 255, 0.12)' }}>
-            <Container
-            maxWidth="xl"
-            sx={{
-                display: 'flex',
-                flexWrap: 'wrap',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                gap: 1.5,
-                py: 2.5,
-            }}
-            >
+            <Container maxWidth="xl" sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 1.5, py: 2.5,}}>
             <Typography variant="caption" sx={{ opacity: 0.8,  color: ref}}>
-                © 2024 mavı marketplace inc. all rights reserved.
+                {t('footer.copyright')}
             </Typography>
             <Box direction="row" spacing={3}>
                 {BOTTOM_LINKS.map((label) => (
@@ -103,5 +90,5 @@ export default function MainFooter() {
             </Container>
         </Box>
         </Box>
-    )
+    </>
     }

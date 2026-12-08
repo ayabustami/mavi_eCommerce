@@ -65,4 +65,19 @@
     "mindfulReturns": "Mindful Returns",
     "returnsValue": "30-Day"
   }
+  ,
+  "footer": {
+  "description": "A tranquil digital marketplace connecting conscious connoisseurs with refined artisan wares, timeless homeware, and sustainable coastal luxuries.",
+  "shopTitle": "Shop All Collections",
+  "shop": ["Living & Home", "Fashion & Fragrance", "Ceramics & Dining", "Bedding & Linens", "Special Deals"],
+  "supportTitle": "Account & Support",
+  "support": ["Order Tracking", "Returns & Refunds", "Shipping Policy", "FAQ & Help Center", "Artisan Portal"],
+  "brandTitle": "Editorial & Brand",
+  "brand": ["About mavi", "Sustainability & Quality", "Editorial Journal", "Careers", "Privacy & Terms"],
+  "copyright": "© 2027 mavi marketplace inc. all rights reserved.",
+  "bottom": ["Privacy Notice", "Terms of Service", "Cookie Preferences"],
+  "website": "Website",
+  "email": "Email",
+  "share": "Share"
+}
 }
