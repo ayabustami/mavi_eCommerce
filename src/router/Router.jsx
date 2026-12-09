@@ -10,6 +10,7 @@ import VerifyCode from '../pages/verifyCode/VeryfiCode'
 import ResetPassword from '../pages/resetPassword/ResetPassword'
 import ProductDetails from '../components/products/ProductDetails'
 import Cart from '../pages/cart/Cart'
+import AllCategories from '../pages/categories/AllCategories'
 const router = createBrowserRouter([
   {
     path: "/",
@@ -27,7 +28,10 @@ const router = createBrowserRouter([
         path:"cart",
         element:<Cart/>
       },
-     
+      {
+        path:"categories",
+        element:<AllCategories/>
+      }
     ]
   },
   {

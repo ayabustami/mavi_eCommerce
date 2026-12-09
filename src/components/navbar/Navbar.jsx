@@ -1,5 +1,5 @@
 import {  NavLink } from 'react-router'
-import { Box, Button, Container, Typography,Stack } from '@mui/material'
+import { Box, Button, Container, Typography,Stack ,Link } from '@mui/material'
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown'
 import LocalShippingOutlinedIcon from '@mui/icons-material/LocalShippingOutlined'
 import VerifiedOutlinedIcon from '@mui/icons-material/VerifiedOutlined'
@@ -21,6 +21,7 @@ const navLinkSxun = {
   px: 0.5,
   borderBottom: '2px solid transparent',
   '&:hover': { bgcolor: 'transparent', color: 'primary.main' },
+  '&.active': { color: 'primary.main', borderBottomColor: 'primary.main' },
 }
 
 export default function Navbar() {
@@ -32,8 +33,10 @@ export default function Navbar() {
       <Container maxWidth="xxl" sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <Stack direction="row" spacing={3.5}>
           <Button component={NavLink} to="/" end sx={navLinkSx}> {t('nav.home')} </Button>
-          <Button component={NavLink} to="/" sx={navLinkSxun}> {t('nav.shopAll')} </Button>
-          <Button   endIcon={<KeyboardArrowDownIcon />} sx={navLinkSxun} >{t('nav.categories')}</Button>
+          <Button component={NavLink} to="/shopAll" sx={navLinkSxun}> {t('nav.shopAll')} </Button>
+          <Button component={NavLink} to="/categories" endIcon={<KeyboardArrowDownIcon />} sx={navLinkSxun}>
+            {t('nav.categories')}
+          </Button>
         </Stack>
 
         <Stack direction="row" spacing={3} sx={{ display: 'flex' , color: 'text.secondary' , alignItems: 'center', gap: 1.5}}>

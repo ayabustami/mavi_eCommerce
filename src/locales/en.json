@@ -53,7 +53,17 @@
     "next": "Next"
   
     },
-  "categories": { "title": "Categories","shopBycategories":"Shop By Categories" },
+  "categories": {
+     "title": "Categories",
+     "shopBycategories":"Shop By Categories",
+     "allTitle": "All Categories",
+      "subtitle": "Discover our diverse collection of carefully curated categories and products.",
+      "pointStandard": "Craftsmanship & Quality Standards",
+      "customTitle": "Looking for Something Special?",
+      "customText": "Discover our custom-designed products tailored to your taste and needs.",
+      "exploreStudios": "Explore Studios"
+  
+     },
   "hero": {
     "badge": "Curated 2024 Marketplace Launch",
     "title": "Mindfully Curated Living & Daily Essentials",
