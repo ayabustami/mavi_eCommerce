@@ -11,6 +11,8 @@ import ResetPassword from '../pages/resetPassword/ResetPassword'
 import ProductDetails from '../components/products/ProductDetails'
 import Cart from '../pages/cart/Cart'
 import AllCategories from '../pages/categories/AllCategories'
+import ProfileLayout from '../layouts/profileLayout/ProfileLayout'
+import PersonalInformation from '../pages/profile/PersonalInformation'
 const router = createBrowserRouter([
   {
     path: "/",
@@ -31,6 +33,16 @@ const router = createBrowserRouter([
       {
         path:"categories",
         element:<AllCategories/>
+      },
+      {
+        path: "profile",
+        element: <ProfileLayout />,
+        children: [
+          {
+            index: true,
+            element: <PersonalInformation />
+          }
+        ]
       }
     ]
   },

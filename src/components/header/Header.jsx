@@ -60,7 +60,7 @@ export default function Header() {
                 {language === "en" ? "العربية" : "English"}
               </Button>
               {token ? (
-                <Stack direction="row" spacing={1.25}  sx={{alignItems : 'center' ,pt:1,pl: 2, ml: 1, borderLeft: '1px solid', borderColor: 'divider', textDecoration: 'none', color: 'text.primary' }}>
+                <Stack component={Link} to="/profile" direction="row" spacing={1.25}  sx={{alignItems : 'center' ,pt:1,pl: 2, ml: 1, borderLeft: '1px solid', borderColor: 'divider', textDecoration: 'none', color: 'text.primary' }}>
                   <AccountCircleIcon  sx={{ width: 25, height: 25 ,color: 'text.primary' }} />
                   <Typography variant="body2"  >
                     Test User
