@@ -8,7 +8,7 @@ export default function CategoryItem({ Category }) {
     <Link to={`/`} style={{ textDecoration: 'none', color: 'inherit', display: 'block' }}>
        <Card sx={{ borderRadius: 4, boxShadow: '3px 3px 3px 3px rgba(1, 28, 64, 0.08)', transition: 'all 0.5s ease', '&:hover': { transform: 'translateY(-4px)', boxShadow: '0 8px 24px rgba(1, 28, 64, 0.10)' } }}>
           <Box sx={{ p: 5 }}>
-            <CardMedia component="img" image={image || categoryImg} alt={name || 'Category'}
+            <CardMedia component="img" image={Category.image || categoryImg} alt={name || 'Category'}
               sx={{ objectFit: 'cover', aspectRatio: '1 / 1', borderRadius: 2 }} />
           </Box>
 

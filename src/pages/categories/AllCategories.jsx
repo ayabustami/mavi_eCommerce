@@ -37,10 +37,10 @@ export default function AllCategories() {
 
         <Box sx={{
           mt: 12, p: { xs: 6, md: 8 }, borderRadius: 4, border: 1, borderColor: 'divider',
-          bgcolor: 'primary.main',display: 'flex', flexDirection: { xs: 'column', md: 'row' }, justifyContent: 'space-between', alignItems: { md: 'center' }, gap: 4,
+          bgcolor: 'background.box',display: 'flex', flexDirection: { xs: 'column', md: 'row' }, justifyContent: 'space-between', alignItems: { md: 'center' }, gap: 4,
         }}>
           <Box sx={{ maxWidth: 560 }}>
-            <Typography variant="caption" color="primary.text" >{t('categories.pointStandard')}</Typography>
+            <Typography variant="caption" color="primary" sx={{ fontWeight: 600 }} >{t('categories.pointStandard')}</Typography>
             <Typography variant="h2" sx={{ my: 1 }}>{t('categories.customTitle')}</Typography>
             <Typography variant="body2" color="text.secondary">{t('categories.customText')}</Typography>
           </Box>
