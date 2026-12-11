@@ -14,6 +14,9 @@ import ProfileLayout from '../layouts/profileLayout/ProfileLayout'
 import PersonalInformation from '../pages/profile/PersonalInformation'
 import ProtectedRouter from './../ProtectedRouter'
 import Checkout from '../pages/checkout/Checkout'
+import ProfileOrder from '../pages/profile/ProfileOrder'
+import ProfileAddress from '../pages/profile/ProfileAddress'
+import ProfileWishlist from '../pages/profile/ProfileWishlist'
 
 
 const router = createBrowserRouter([
@@ -44,6 +47,18 @@ const router = createBrowserRouter([
                 index: true,
                 element: <PersonalInformation />,
               },
+              {
+                path:"orders",
+                element:<ProfileOrder />
+              },
+              {
+                path:"addresses",
+                element:<ProfileAddress/>
+              },
+              {
+                path:"wishList",
+                element:<ProfileWishlist/>
+              }
             ],
           },
           {

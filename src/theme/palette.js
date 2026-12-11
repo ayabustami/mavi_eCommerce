@@ -4,7 +4,7 @@ export const lightPalette = {
   primary: {
     main: '#05808C',
     dark: '#046772',
-    light: '#54ACBF',
+    light: '#E1F1F0',
     contrastText: '#FFFFFF',
   },
   secondary: {
