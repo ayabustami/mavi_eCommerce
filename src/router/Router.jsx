@@ -1,4 +1,3 @@
-import React from 'react'
 import { createBrowserRouter } from 'react-router'
 import MainLayout from '../layouts/mainLayout/MainLayout'
 import AuthLayout from '../layouts/authLayout/AuthLayout'
@@ -13,6 +12,10 @@ import Cart from '../pages/cart/Cart'
 import AllCategories from '../pages/categories/AllCategories'
 import ProfileLayout from '../layouts/profileLayout/ProfileLayout'
 import PersonalInformation from '../pages/profile/PersonalInformation'
+import ProtectedRouter from './../ProtectedRouter'
+import Checkout from '../pages/checkout/Checkout'
+
+
 const router = createBrowserRouter([
   {
     path: "/",
@@ -26,23 +29,32 @@ const router = createBrowserRouter([
         path:"products/:id",
         element: <ProductDetails/>
       },
-      {
-        path:"cart",
-        element:<Cart/>
+     {
+        element: <ProtectedRouter />,
+        children: [
+          {
+            path: "cart",
+            element: <Cart />,
+          },
+          {
+            path: "profile",
+            element: <ProfileLayout />,
+            children: [
+              {
+                index: true,
+                element: <PersonalInformation />,
+              },
+            ],
+          },
+          {
+            path:"checkout",
+            element:<Checkout/>
+          }
+        ],
       },
       {
         path:"categories",
         element:<AllCategories/>
-      },
-      {
-        path: "profile",
-        element: <ProfileLayout />,
-        children: [
-          {
-            index: true,
-            element: <PersonalInformation />
-          }
-        ]
       }
     ]
   },
