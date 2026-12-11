@@ -91,11 +91,14 @@ export default function Cart() {
                                 ))}
                     </Stack>
                 </Grid>
-                <Grid size={{ xs: 12, md: 4 }}>
-                    <Card sx={{ p: 3 }}>
+                <Grid size={{ xs: 12, md: 4  }}>
+                    <Card sx={{ p: 5 ,mb:3 }}>
                         <CartSummary cartItems={cartItems} />
                     </Card>
+                    <Button  variant='contained' component={Link} to='/checkout' >Proceed to checkout</Button>
+
                 </Grid>
+
             </Grid>
         </Container>
     </>

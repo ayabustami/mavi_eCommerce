@@ -15,17 +15,17 @@ export default function PersonalInformation() {
 
   return <>
 
-    <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' }, gap: 6, alignItems: 'start' }}>
-        <Paper sx={{ p: 4 }}>
+    <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' }, gap: 4}}>
+        <Stack>
         <Stack spacing={2}>
             <Typography variant="h6">{t('profile.personalInfo')}</Typography>
-                <Stack spacing={1}>
+                <Paper spacing={1}  sx={{ p: 4 }}>
                     <Typography variant="body1"><strong>{t('profile.name')}:</strong> {profile.name}</Typography>
                     <Typography variant="body1"><strong>{t('profile.email')}:</strong> {profile.email}</Typography>
                     <Typography variant="body1"><strong>{t('profile.phone')}:</strong> {profile.phone}</Typography>
-                </Stack>
+                </Paper>
             </Stack>
-        </Paper>
+        </Stack>
     </Box>
         
   
