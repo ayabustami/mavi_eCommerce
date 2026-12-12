@@ -12,19 +12,19 @@ export default function ProfileLayout() {
   if (!token) return <Navigate to="/auth/login" replace />
 
   return <>
-   <Box sx={{ maxWidth: '1400px', mx: 'auto', px: { xs: 2, md: 4 }, pt: 25, pb: 10 }}>
+    <Box sx={{ maxWidth: '1400px', mx: 'auto', px: { xs: 2, md: 4 }, pt: { xs: 40, md: 25 }, pb: 10 }}>
 
-      <Box sx={{ mb: 4 }}>
+      <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, mb: 4 }}>
         <Link component={NavLink} to="/" underline="hover" color="text.secondary" variant="caption"> {t('nav.home')} /</Link>
         <Typography variant="caption" color="text.secondary"> {t('profile.account')} /  </Typography>
         <Typography variant="caption" color="primary"> {t('profile.personalInfo')} </Typography>
       </Box>
 
-      <Box sx={{ display: 'grid',  gridTemplateColumns: '20% 80%', gap: 4}} >
-          <Box >
+      <Box sx={{ display: 'grid',  gridTemplateColumns:{ md:'20% 80%', xs: '1fr'}, gap:  { xs: 4, md: 6 }}} >
+        <Box sx={{ minWidth: 0 }}>
           <ProfileSideBar />
         </Box>
-        <Box >
+        <Box sx={{ minWidth: 0 }}>
           <Outlet />
         </Box>
         
