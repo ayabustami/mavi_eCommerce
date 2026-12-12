@@ -16,6 +16,7 @@ export const lightPalette = {
     default: '#f1fbff',
     paper: '#FFFFFF',
     box: '#e2f7ff',
+    textField:'#F4F8F9'
   },
   text: {
     primary: '#011C40',
@@ -50,7 +51,9 @@ export const darkPalette = {
   background: {
     default: '#0B1A1F',
     paper: '#14262D',
-    box:"#10262dc3"
+    box:"#10262dc3",
+    textField:'#1C2B32'
+
   },
   text: {
     primary: '#E6F2F5',

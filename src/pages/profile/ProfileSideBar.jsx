@@ -1,9 +1,9 @@
 import { ListItemButton ,ListItemIcon ,List, ListItemText, Divider, Paper, Button, Stack, Avatar, Box ,Typography } from '@mui/material'
-import { Navigate, NavLink } from 'react-router'
+import {  NavLink } from 'react-router'
 import LogoutIcon from '@mui/icons-material/Logout';
 import { UseAuthStore } from '../../store/UseAuthStore';
 import useProfile from '../../components/hooks/GetProfile';
-import { useTransition } from 'react';
+import { useTranslation } from 'react-i18next'
 import PermIdentityIcon from '@mui/icons-material/PermIdentity';
 import Inventory2OutlinedIcon from '@mui/icons-material/Inventory2Outlined';
 import FmdGoodOutlinedIcon from '@mui/icons-material/FmdGoodOutlined';
@@ -23,14 +23,13 @@ const navLinkSx = {
     '&.active': {
         color: 'primary.main',
         bgcolor: 'action.selected',
-        '& .MuiListItemText-primary': { fontWeight: 600 },
     },
 }
 export default function ProfileSideBar() {
     const logout = UseAuthStore((state) => state.logout);
     const { data } = useProfile()
     console.log(data)
-    const { t } = useTransition()
+    const { t } = useTranslation()
    
 
 
@@ -53,29 +52,29 @@ export default function ProfileSideBar() {
 
             <List disablePadding sx={{ display: { xs: 'flex', md: 'block' }, gap: 1, overflowX: 'auto' }}>
                 <ListItemButton component={NavLink} end sx={navLinkSx  } to="/profile">
-                    <ListItemIcon><PermIdentityIcon   sx={{ color: 'text.secondary','.active &': {color: 'primary.main'}}} fontSize="medium"/></ListItemIcon>
-                    <ListItemText primary="Personal Information"/>
+                    <ListItemIcon><PermIdentityIcon   sx={{ color: 'text.secondary','.active &': {color: 'primary.main',fontWeight: 600}}} fontSize="medium"/></ListItemIcon>
+                    <ListItemText primary={t('profile.personalInfo')} />
                 </ListItemButton>
                 <ListItemButton component={NavLink} sx={navLinkSx} to="/profile/orders">
                     <ListItemIcon><Inventory2OutlinedIcon   sx={{ color: 'text.secondary','.active &': {color: 'primary.main'}}} fontSize="medium"/></ListItemIcon>
-                    <ListItemText primary="My Order"/>
+                    <ListItemText primary={t('profile.myOrders')}/>
                 </ListItemButton>
                 <ListItemButton component={NavLink} sx={navLinkSx} to="/profile/addresses">
                     <ListItemIcon><FmdGoodOutlinedIcon   sx={{ color: 'text.secondary','.active &': {color: 'primary.main'}}} fontSize="medium"/></ListItemIcon>
-                    <ListItemText primary="My Addresses"/>
+                    <ListItemText primary={t('profile.myAddresses')}/>
                 </ListItemButton>
                 <ListItemButton component={NavLink} sx={navLinkSx} to="/profile/wishlist">
                     <ListItemIcon><FavoriteBorderOutlinedIcon   sx={{ color: 'text.secondary','.active &': {color: 'primary.main'}}} fontSize="medium"/></ListItemIcon>
-                    <ListItemText primary="My Wishlist"/>
+                    <ListItemText primary={t('profile.myWishlist')}/>
                 </ListItemButton>
                 <ListItemButton component={NavLink} sx={navLinkSx} to="/auth/reset-password">
                     <ListItemIcon><LockResetOutlinedIcon   sx={{ color: 'text.secondary','.active &': {color: 'primary.main'}}} fontSize="medium"/></ListItemIcon>
-                    <ListItemText primary="Change Password"/>
+                    <ListItemText primary={t('profile.changePassword')}/>
                 </ListItemButton>
                 <Divider/>
                 <Button  onClick={logout}  >
                     <LogoutIcon sx={{ mr: 1 }} />
-                    <ListItemText primary="logout" />
+                    <ListItemText primary={t('profile.logout')} />
                 </Button>
             </List>
     </Paper>    

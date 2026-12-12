@@ -1,0 +1,14 @@
+.field :global(.MuiOutlinedInput-root) {
+    background-color: var(--mui-palette-background-textField);
+
+   
+
+}
+
+
+.label {
+    font-size: 14px;
+    font-weight: bolder !important;
+    color: var(--mui-palette-text-primary);
+    
+}

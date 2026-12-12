@@ -84,6 +84,37 @@
   "website": "الموقع",
   "email": "البريد",
   "share": "مشاركة"
+},
+"profile": {
+  "account": "الحساب",
+  "personalInfo": "المعلومات الشخصية",
+  "personalInfoSubtitle": "إدارة بيانات ملفك الشخصي ومعلومات التواصل.",
+  "editProfile": "تعديل الملف",
+  "cancel": "إلغاء",
+  "save": "حفظ التغييرات",
+  "saving": "جارٍ الحفظ...",
+  "fullName": "الاسم الكامل",
+  "email": "البريد الإلكتروني",
+  "primaryIdentifier": "المعرّف الأساسي",
+  "emailLocked": "لا يمكن تغيير البريد مباشرة لأسباب أمنية. تواصل مع دعم mavi.",
+  "phone": "رقم الهاتف",
+  "languagePreference": "تفضيل اللغة",
+  "myOrders": "طلباتي",
+  "myAddresses": "عناويني",
+  "myWishlist": "المفضلة",
+  "changePassword": "تغيير كلمة المرور",
+  "logout": "تسجيل الخروج",
+  "saved": "تم تحديث الملف الشخصي",
+  "saveFailed": "فشل تحديث الملف الشخصي",
+  "displayCurrency": "عملة العرض",
+  "communicationPrefs": "تفضيلات التواصل",
+  "orderAlerts": "تنبيهات حالة الطلب والشحن",
+  "orderAlertsText": "استلم رسائل SMS وبريد إلكتروني عند شحن منتج أو تغيّر حالته.",
+  "curatedOffers": "اختيارات منتقاة ودعوات للمبيعات الخاصة",
+  "curatedOffersText": "نشرة أسبوعية عن الحرف المتوسطية والعروض الحصرية.",
+  "twoFactor": "المصادقة الثنائية (2FA)",
+  "twoFactorText": "أضف طبقة أمان إضافية لحسابك.",
+  "manage2fa": "إدارة المصادقة الثنائية"
 }
 }
   
