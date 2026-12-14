@@ -1,47 +1,32 @@
 
-import {Paper, Stack ,Typography ,Divider ,Box ,Button} from '@mui/material'
+import {Paper,Chip, Stack ,Typography ,Divider ,Box ,Button} from '@mui/material'
+import Inventory2OutlinedIcon from '@mui/icons-material/Inventory2Outlined'
 
-export default function OrderCard() {
+export default function OrderCard({order}) {
     return <>
      <Paper variant="outlined" sx={{ p: { xs: 3, md: 4 }, borderRadius: 3 }}>
         <Stack direction="row" sx={{ justifyContent: 'space-between', alignItems: 'center', gap: 2, flexWrap: 'wrap' }}>
-
+          <Box sx={{ width: 56, height: 56, flexShrink: 0, borderRadius: 2, display: 'flex', alignItems: 'center', justifyContent: 'center',
+              color: 'primary.main' }}>
+              <Inventory2OutlinedIcon  sx={{width:50 ,height:50}} />
+            </Box>
             <Stack direction="row" sx={{ alignItems: 'baseline', gap: 1.5, flexWrap: 'wrap' }}>
-            <Typography variant="body2" sx={{ fontWeight: 600 }}>#orderNumber</Typography>
-            <Typography variant="caption" color="text.secondary">orderDate</Typography>
+            <Typography variant="body2" sx={{ fontWeight: 600 }}>{order.id}</Typography>
+            <Typography variant="caption" color="text.secondary">{order.orderDate}</Typography>
             </Stack>
-            
-        </Stack>
+            <Chip size="small" label={order.status} sx={{ color: `primary.dark`, bgcolor: 'primary.light', fontWeight: 600 }}/>
+        </Stack>        
 
-        <Divider sx={{ my: 3 }} />
-        <Stack sx={{ gap: 3 }}>
-            <Stack key={0} direction="row" sx={{ alignItems: 'center', gap: 3 }}>
-                <Box component="img" src={'pRODUCTimage'} alt={'productnAME'}
-                sx={{ width: 48, height: 48, borderRadius: 1.5, objectFit: 'cover', bgcolor: 'background.default', flexShrink: 0 }} />
-                <Box sx={{ flex: 1, minWidth: 0 }}>
-                <Typography variant="body2" sx={{ fontWeight: 600 }} noWrap>{'productname'}</Typography>
-                <Typography variant="caption" color="text.secondary">{'itemQuantity'}</Typography>
-              </Box>
-               <Typography variant="body2" sx={{ fontWeight: 600}}>
-                {'price'}
-              </Typography>
-            </Stack>
-        </Stack>
+
         <Divider sx={{ my: 3 }} />
         <Stack direction={{ xs: 'column', sm: 'row' }} sx={{ justifyContent: 'space-between', alignItems: { sm: 'center' }, gap: 2 }}>
         <Typography variant="caption" color="text.secondary">
-          {'total'}: <Box component="span" sx={{ fontWeight: 600, color: 'text.primary' }}>{'total'}</Box>
+          {'total'}: <Box component="span" sx={{ fontWeight: 600, color: 'text.primary' }}>{order.amountPaid} ILS</Box>
           
         </Typography>
+
+
         <Stack direction="row" sx={{ gap: 2, alignItems: 'center' }}>
-            <Button size="small" 
-              sx={{ bgcolor: 'background.box',  borderRadius: 2, px: 3 }}>
-              {'track'}
-            </Button>
-            <Button size="small" color="inherit"  sx={{ color: 'text.secondary' }}>
-              {'invoice'}
-            </Button>
-          
           <Button size="small" variant="outlined" color="inherit" sx={{ borderRadius: 2, px: 3 }}>
             {'viewDetails'}
           </Button>

@@ -119,5 +119,18 @@
   "curatedOffersText": "Weekly editorial digest featuring Mediterranean crafts and exclusive offers.",
   "twoFactor": "Two-Factor Authentication (2FA)",
   "twoFactorText": "Add an extra layer of security to your account.",
-  "manage2fa": "Manage 2FA"}
+  "manage2fa": "Manage 2FA"},
+  "home": {
+  "deals": "Hot Deals",
+  "bestSellers": "Best Sellers",
+  "newArrivals": "New Arrivals"
+},
+"trust": {
+  "materials": "Responsible Materials",
+  "materialsText": "Organic fibre, non-toxic dyes, and sustainably sourced materials.",
+  "artisan": "Direct Artisan Trade",
+  "artisanText": "We work directly with makers for fair pay and authentic quality.",
+  "packing": "Plastic-Free Packing",
+  "packingText": "Every order ships in recyclable and compostable packaging."
+}
 }
