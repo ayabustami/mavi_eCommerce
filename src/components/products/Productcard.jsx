@@ -53,13 +53,15 @@ export default function ShopProductCard({ product , categories =[]}) {
           sx={{ display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden', minHeight: 40, color: 'text.primary', textDecoration: 'none', fontWeight: 600 }}>
           {name}
         </Typography>
-        {rate > 0 && (
-          <Stack direction="row" sx={{ alignItems: 'center', gap: 0.5, mt: 0.5 }}>
-            <StarIcon sx={{ fontSize: 14, color: 'warning.main' }} />
-            <Typography variant="caption" sx={{ fontWeight: 600 }}>{Number(rate).toFixed(1)}</Typography>
-            <Typography variant="caption" color="text.secondary">({reviewsCount ?? 0})</Typography>
-          </Stack>
-        )}
+        <Stack direction="row" sx={{ alignItems: 'center', gap: 0.5, mt: 0.5 }}>
+            <StarIcon sx={{ fontSize: 14,   color: rate > 0 ? 'warning.main' : 'text.disabled' }} />
+            <Typography variant="caption" sx={{ fontWeight: 600 }}>
+                {Number(rate ?? 0).toFixed(1)}
+            </Typography>
+            <Typography variant="caption" color="text.secondary">
+                ({reviewsCount ?? 0})
+            </Typography>
+        </Stack>
       </Box>
     <Stack direction="row" sx={{ mx: 3, mb: 3, pt: 2, borderTop: 1, borderColor: 'divider', justifyContent: 'space-between', alignItems: 'center' }}>
         <Typography variant="body1" sx={{ fontWeight: 700 }}>
