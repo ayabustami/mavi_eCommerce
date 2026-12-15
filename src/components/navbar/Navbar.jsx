@@ -1,5 +1,5 @@
 import {  NavLink } from 'react-router'
-import { Box, Button, Container, Typography,Stack ,Link } from '@mui/material'
+import { Button, Container, Typography,Stack, Divider  } from '@mui/material'
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown'
 import LocalShippingOutlinedIcon from '@mui/icons-material/LocalShippingOutlined'
 import VerifiedOutlinedIcon from '@mui/icons-material/VerifiedOutlined'
@@ -29,9 +29,9 @@ export default function Navbar() {
    const {t} = useTranslation();
 
   return <>
-    <Box component="nav" aria-label="Main navigation" sx={{ borderTop: '1px solid', borderColor: 'divider' }}>
-      <Container maxWidth="xxl" sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        <Stack direction="row" spacing={3.5}>
+    <Container maxWidth="xl" sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+      <Stack direction="row" spacing={3.5}>
+   
           <Button component={NavLink} to="/" end sx={navLinkSx}> {t('nav.home')} </Button>
           <Button component={NavLink} to="/shopAll" sx={navLinkSxun}> {t('nav.shopAll')} </Button>
           <Button component={NavLink} to="/categories" endIcon={<KeyboardArrowDownIcon />} sx={navLinkSxun}>
@@ -39,7 +39,7 @@ export default function Navbar() {
           </Button>
         </Stack>
 
-        <Stack direction="row" spacing={3} sx={{ display: 'flex' , color: 'text.secondary' , alignItems: 'center', gap: 1.5}}>
+      <Stack direction="row" spacing={3} sx={{ display: { xs: 'none', md: 'flex' }, color: 'text.secondary', alignItems: 'center', gap: 1.5 }}>
           <Stack direction="row" sx={{ display: 'flex', alignItems: 'center',justifyContent: 'center', gap: 0.5 }}>
             <LocalShippingOutlinedIcon sx={{ fontSize: 16, color: 'primary.main' }} />
             <Typography variant="caption">{t('nav.freeShipping')}</Typography>
@@ -51,6 +51,5 @@ export default function Navbar() {
         </Stack>
       </Container>
 
-    </Box>
   </>
 }

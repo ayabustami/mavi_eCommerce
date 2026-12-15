@@ -1,10 +1,11 @@
+import { Box } from '@mui/material'
 import logoUrl from '../../assets/logo/logo.svg'
 import { Link } from 'react-router'
 
 export default function Logo() {
   return <>
-    <Link to="/" aria-label="mavı home">
-      <img src={logoUrl} alt="mavı" height={40} />
+    <Link to="/" aria-label="mavı home" style={{ display: 'inline-flex' }}>
+      <Box component="img" src={logoUrl} alt="mavı" sx={{ height: { xs: 28, md: 40 }, display: 'block' }} />
     </Link>
   </>
 }
