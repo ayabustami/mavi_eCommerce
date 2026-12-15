@@ -8,9 +8,9 @@ import { toast } from 'react-toastify'
 import { UseAuthStore } from '../../store/UseAuthStore'
 import UseAddToCart from '../hooks/UseAddToCart'
 
-export default function ShopProductCard({ product , categories = [] }) {
+export default function ShopProductCard({ product , categories =[]}) {
  
-  const { id, image, name, price, rate, discount, finalPrice, reviewsCount ,categoryId} = product
+  const { id, image, name, price, rate, discount, finalPrice, reviewsCount,categoryId } = product
   const categoryName = categories.find((category) => category.id === categoryId)?.name
  console.log({ product, categories })
   const { t } = useTranslation()

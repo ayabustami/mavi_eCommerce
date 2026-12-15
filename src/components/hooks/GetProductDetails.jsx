@@ -10,7 +10,7 @@ export default function useProductDetails(id) {
             return response.data.response;
         }
     const {data , isLoading, error} = useQuery({
-        queryKey: ['product', language],
+        queryKey: ['product',id, language],
         queryFn: getProductDetails,
         staleTime: 1000 * 60 * 15
     }); 
