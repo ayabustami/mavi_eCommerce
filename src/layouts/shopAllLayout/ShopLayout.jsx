@@ -3,6 +3,8 @@ import {  NavLink, Outlet, useSearchParams } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import useHome from '../../components/hooks/GetHome'
 
+const PAGE_SIZE = 9
+
 const SORTS = {
   newest: (a, b) => b.id - a.id,
   name: (a, b) => a.name.localeCompare(b.name),
@@ -33,11 +35,15 @@ export default function ShopLayout() {
     .filter((p) => !categoryIds.length || categoryIds.includes(p.categoryId))
     .filter((p) => p.finalPrice >= minPrice && (!maxPrice || p.finalPrice <= maxPrice) && p.rate >= rating)
     .sort(SORTS[sort])
+  const pageCount = Math.ceil(products.length / PAGE_SIZE)
+  const page = Math.min(Math.max(Number(searchParams.get('page')) || 1, 1), pageCount || 1)
+  const pageProducts = products.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE)
 
   const updateParams = (changes) => {
-    const next = new URLSearchParams(searchParams)
-    Object.entries(changes).forEach(([key, value]) => (value ? next.set(key, value) : next.delete(key)))
-    setSearchParams(next)
+  const next = new URLSearchParams(searchParams)
+  next.delete('page')
+  Object.entries(changes).forEach(([key, value]) => (value ? next.set(key, value) : next.delete(key)))
+  setSearchParams(next)
   }
 
   const resetFilters = () => updateParams({ categoryId: null, minPrice: null, maxPrice: null, rating: null })
@@ -50,7 +56,7 @@ export default function ShopLayout() {
     })),
     (minPrice || maxPrice) && { key: 'price', label: `${t('shop.price')}: $${minPrice || bounds[0]} - $${maxPrice || bounds[1]}`, clear: { minPrice: null, maxPrice: null } },
     rating && { key: 'rating', label: `${t('shop.rating')}: ${rating}★+`, clear: { rating: null } },
-  ].filter(Boolean)
+    ].filter(Boolean)
 
     const low = Number(minPrice || bounds[0])
     const high = Number(maxPrice || bounds[1])
@@ -63,7 +69,8 @@ export default function ShopLayout() {
         newIds = [...categoryIds, id]
       }
       updateParams({ categoryId: newIds.join(',') })
-    }
+      }
+    
 
   return <>
     <Box sx={{ pt: 35, pb: 10, px: 5 }}>
@@ -103,8 +110,8 @@ export default function ShopLayout() {
 
           <Typography sx={{ fontWeight: 600, mt: 4 }}>{t('shop.category')}</Typography>
             {home.categories.map((c) => (
-            <Box>
-              <FormControlLabel
+            <Box key={c.id}>
+                <FormControlLabel
                 label={`${c.name} (${c.productsCount})`} control={<Checkbox checked={categoryIds.includes(c.id)} onChange={() => handleCategory(c.id)} />}/>
             </Box>
           ))}
@@ -132,7 +139,8 @@ export default function ShopLayout() {
             </Box>
           ))}
         </Paper>
-        <Outlet context={{ products, categories: home.categories }} />
+        <Outlet context={{products: pageProducts, categories: home.categories ,page ,pageCount,
+                          onPageChange: (value) => updateParams({ page: value }) }} />
       </Box>
     </Box>
   </>
