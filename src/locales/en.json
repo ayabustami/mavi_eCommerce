@@ -54,6 +54,7 @@
   
     },
   "categories": {
+      "viewAll": "View All categories",
      "title": "Categories",
      "shopBycategories":"Shop By Categories",
      "allTitle": "All Categories",

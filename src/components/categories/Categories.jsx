@@ -1,7 +1,8 @@
-import { CircularProgress, Alert, Typography, Box } from '@mui/material';
+import { CircularProgress, Alert, Typography, Box ,Link} from '@mui/material';
 import CategoryItem from './CategoryItem';
 import { useTranslation } from 'react-i18next';
 import useHome from '../hooks/GetHome';
+import { Link as CLink} from 'react-router';
 
 export default function Categories() {
     const { t } = useTranslation();
@@ -16,13 +17,18 @@ export default function Categories() {
                 {t('categories.shopBycategories')}
                 </Typography>
 
-                <Typography variant="caption" sx={{ cursor: 'pointer' }}> View All → </Typography>
+                <Typography variant="caption" component={CLink} to='/categories'  color="primary"  sx={{ cursor: 'pointer' , textDecoration: 'none'}}> {t('categories.viewAll')} </Typography>
             </Box>
 
-            <Box  sx={{ display: { xs: 'flex', md: 'grid' }, gridTemplateColumns: { md: 'repeat(4, minmax(0, 1fr))' }, gap: 2, overflowX: { xs: 'auto', md: 'visible' },
-            scrollSnapType: { xs: 'x mandatory', md: 'none' }, scrollbarWidth: 'none', '&::-webkit-scrollbar': { display: 'none'}}}>
+             <Box sx={{display: 'flex', gap: 4, overflowX: 'auto', pt: 1, pb: 3,
+                                scrollSnapType: 'x mandatory',
+                                '&::-webkit-scrollbar': { height: '6px' },
+                                '&::-webkit-scrollbar-thumb': { bgcolor: 'primary.main', borderRadius: 3 },
+                            }}>
                             {home?.categories.map((category) => (
+                                <Box key={category.id} sx={{ flex: '0 0 250px', scrollSnapAlign: 'start' }}>
                                       <CategoryItem key={category.id} Category={category} />
+                                      </Box>
                                       ))}
             </Box>
         </Box>

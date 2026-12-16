@@ -12,7 +12,7 @@ export default function ProductsSection({ title, products = []}) {
     <Box component="section">
       <Stack direction="row" sx={{ justifyContent: 'space-between', alignItems: 'center', mb: 3,mb: { xs: 3, md: 5 }, gap: 2, flexWrap: 'wrap'  }}>
         <Typography variant="h2"sx={{ fontSize: { xs: '1.25rem', md: '1.625rem' } }}>{title}</Typography>
-        <Typography component={Link} to={'/shop' } variant="caption" color="primary" sx={{ textDecoration: 'none' }}>
+        <Typography component={Link} to={'/shopAll' } variant="caption" color="primary" sx={{ textDecoration: 'none' }}>
           {t('product.viewAll')}
         </Typography>
       </Stack>

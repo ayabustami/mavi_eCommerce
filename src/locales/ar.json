@@ -51,6 +51,7 @@
     "next": "التالي"
     },
   "categories": { 
+    "viewAll": "عرض جميع التصنيفات",
     "title": "التصنيفات" ,
     "shopBycategories":"تسوق حسب التصنيفات",
     "allTitle": "جميع التصنيفات",
