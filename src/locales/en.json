@@ -158,5 +158,18 @@
   "rating": "Rating",
   "customerRating": "Customer Rating",
   "above": "& up"
+},
+"auth": {
+  "welcome": "Welcome Back!",
+  "subtitle": "Sign in to access your orders, wishlist, and saved addresses.",
+  "email": "Email Address",
+  "password": "Password",
+  "remember": "Remember me",
+  "forgot": "Forgot Password?",
+  "login": "Login",
+  "loading": "Loading...",
+  "noAccount": "Don't have an account?",
+  "register": "Register",
+  "loginFailed": "Login failed. Please try again."
 }
 }
