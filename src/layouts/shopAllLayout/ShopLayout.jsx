@@ -14,6 +14,7 @@ const SORTS = {
   topRated: { sortBy: 'rate', ascending: false },
 }
 
+
 export default function ShopLayout() {
   const { t } = useTranslation()
   const [searchParams, setSearchParams] = useSearchParams()
@@ -60,9 +61,9 @@ export default function ShopLayout() {
     setSearchParams(next)
   }
 
-  const resetFilters = () => updateParams({ categoryId: null, minPrice: null, maxPrice: null, rating: null })
-
+  const resetFilters = () => updateParams({ search: null, categoryId: null, minPrice: null, maxPrice: null, rating: null })
   const filters = [
+    search && { key: 'search', label: `"${search}"`, clear: { search: null } },
     categoryId && { key: 'category', label: `${t('shop.category')}: ${home.categories.find((c) => c.id === categoryId)?.name}`, clear: { categoryId: null } },
     (minPrice || maxPrice) && { key: 'price', label: `${t('shop.price')}: $${low} - $${high}`, clear: { minPrice: null, maxPrice: null } },
     rating && { key: 'rating', label: `${t('shop.rating')}: ${rating}★+`, clear: { rating: null } },
