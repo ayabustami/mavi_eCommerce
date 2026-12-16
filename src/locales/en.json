@@ -62,6 +62,8 @@
       "customTitle": "Looking for Something Special?",
       "customText": "Discover our custom-designed products tailored to your taste and needs.",
       "exploreStudios": "Explore Studios"
+      ,
+      "productsCount": "{{productsCount}} products"
   
      },
   "hero": {

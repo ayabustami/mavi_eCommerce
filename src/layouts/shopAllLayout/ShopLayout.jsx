@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import useHome from '../../components/hooks/GetHome'
 import useShopProducts from '../../components/hooks/GetShopProducts'
 
+
 const PAGE_SIZE = 9
 
 const SORTS = {
@@ -40,6 +41,9 @@ export default function ShopLayout() {
 
   const { home, isLoading: homeLoading, error: homeError } = useHome()
   const { data, isLoading: productsLoading, error: productsError } = useShopProducts(apiParams)
+  
+  const { data: cheapest } = useShopProducts({ sortBy: 'price', ascending: true, page: 1, limit: 1 })
+  const { data: priciest } = useShopProducts({ sortBy: 'price', ascending: false, page: 1, limit: 1 })
 
   if (homeLoading || productsLoading) return <Box sx={{ display: 'flex', justifyContent: 'center', pt: 40 }}><CircularProgress /></Box>
   const error = homeError || productsError
@@ -49,8 +53,10 @@ export default function ShopLayout() {
   const totalCount = data?.totalCount ?? products.length
   const pageCount = Math.ceil(totalCount / PAGE_SIZE)
 
-  const prices = home.categorySections.flatMap((s) => s.products).map((p) => p.finalPrice)
-  const bounds = prices.length ? [Math.floor(Math.min(...prices)), Math.ceil(Math.max(...prices))] : [0, 0]
+  const bounds = [
+  Math.floor(cheapest?.data?.[0]?.finalPrice ?? 0),
+  Math.ceil(priciest?.data?.[0]?.price ?? 0),
+]
   const low = minPrice || bounds[0]
   const high = maxPrice || bounds[1]
 

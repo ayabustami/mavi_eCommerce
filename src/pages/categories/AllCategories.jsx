@@ -1,12 +1,12 @@
 import { Alert, Box, Button, CircularProgress, Container, Link, Stack, Typography ,Grid } from '@mui/material'
 import { useTranslation } from 'react-i18next'
-import useCategories from '../../components/hooks/GetCategories'
 import CategoryItem from '../../components/categories/CategoryItem'
 import { NavLink } from 'react-router'
+import useHome from '../../components/hooks/GetHome'
  
 export default function AllCategories() {
   const { t } = useTranslation()
-  const { categories, isLoading, error } = useCategories()
+  const { home, isLoading, error } = useHome()
  
   if (isLoading) return <CircularProgress />;
   if (error) return <Alert severity="error">Error loading categories</Alert>;
@@ -27,9 +27,9 @@ export default function AllCategories() {
         </Stack>
 
        <Grid sx={{ display: 'grid', gridTemplateColumns: { xs: 'repeat(2, 1fr)', md: 'repeat(3, 1fr)',lg: 'repeat(4, 1fr)'},gap: 6}}>
-        {categories.map((category) => (
+        {home.categories.map((category) => (
           <CategoryItem
-            key={category._id}
+            key={category.id}
             Category={category}
           />
         ))}
