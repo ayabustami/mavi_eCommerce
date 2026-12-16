@@ -18,6 +18,7 @@ import ProfileOrder from '../pages/profile/ProfileOrder'
 import ProfileAddress from '../pages/profile/ProfileAddress'
 import ProfileWishlist from '../pages/profile/ProfileWishlist'
 import ShopAll from '../pages/shopAll/ShopAll'
+import ShopLayout from '../layouts/shopAllLayout/ShopLayout'
 
 
 const router = createBrowserRouter([
@@ -34,8 +35,9 @@ const router = createBrowserRouter([
         element: <ProductDetails/>
       },
       {
-        path:"shopAll",
-        element: <ShopAll/>
+        path: "shopAll",
+        element: <ShopLayout />,
+        children: [{ index: true, element: <ShopAll /> }],
       },
      {
         element: <ProtectedRouter />,

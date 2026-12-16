@@ -1,10 +1,11 @@
-import { Box, Container, IconButton, Link, Typography , Stack } from '@mui/material'
+import { Box, Container, IconButton, Typography ,Link, Stack } from '@mui/material'
 import LanguageIcon from '@mui/icons-material/Language'
 import MailOutlinedIcon from '@mui/icons-material/MailOutlined'
 import ShareOutlinedIcon from '@mui/icons-material/ShareOutlined'
 import Logo from '../../logo/WhiteLogo'
 import { useTranslation } from 'react-i18next'
-
+import useCategories from '../../hooks/GetCategories'
+import {Link as CLink } from 'react-router'
 
 
 
@@ -12,6 +13,11 @@ import { useTranslation } from 'react-i18next'
 
 export default function MainFooter() {
 const { t } = useTranslation()
+const { categories } = useCategories()
+
+const shopLinks = [
+  ...categories.slice(0, 4).map((c) => ({ label: c.name, to: `/shopAll?categoryId=${c.id}` }))]
+
 
 const BOTTOM_LINKS = [t('footer.bottom.0'), t('footer.bottom.1'), t('footer.bottom.2')]
 
@@ -21,10 +27,7 @@ const SOCIALS = [
     { label: 'Share', icon: <ShareOutlinedIcon /> },
 ]
 const COLUMNS = [
-    {
-        title: t('footer.shopTitle'),
-        links: [t('footer.shop.0'), t('footer.shop.1'), t('footer.shop.2'), t('footer.shop.3'), t('footer.shop.4')],
-    },
+ 
     {
         title: t('footer.supportTitle'),
         links: [t('footer.support.0'), t('footer.support.1'), t('footer.support.2'), t('footer.support.3'), t('footer.support.4')],
@@ -53,6 +56,20 @@ const COLUMNS = [
                 ))}
                 </Stack>
             </Stack>
+            <Box>
+            <Typography variant="h3" component="h2" sx={{ color: '#fff', mb: 2 }}>
+                Shop All Collections
+            </Typography>
+            <Box component="ul" sx={{ listStyle: 'none', m: 0, p: 0 }}>
+                {shopLinks.map(({ label, to }) => (
+                <li key={to}>
+                    <Link   onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} component={CLink} to={to} variant="body2" underline="hover" sx={{ color: 'footer.text', opacity: 0.8, fontWeight: 400 }}>
+                    {label}
+                    </Link>
+                </li>
+                ))}
+            </Box>
+            </Box>
 
             {COLUMNS.map(({ title, links }) => (
                 <Box key={title}>
