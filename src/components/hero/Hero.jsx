@@ -19,10 +19,10 @@ export default function Hero() {
           {t('hero.description')}
         </Typography>
         <Box sx={{ display: 'flex', gap: 3 }}>
-          <Button component={Link} to="/" variant="contained">
+          <Button component={Link} to="/shopAll" variant="contained">
             {t('hero.shopNow')}
           </Button>
-          <Button variant="outlined" color="inherit">
+          <Button variant="outlined" component={Link} to='/categories' color="inherit">
             {t('hero.browseCategories')}
           </Button>
         </Box>
