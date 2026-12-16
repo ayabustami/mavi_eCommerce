@@ -5,7 +5,7 @@ export default function CategoryItem({ Category }) {
   const {  id,name ,image ,productsCount } = Category
     const { t } = useTranslation();
     return <>
-    <Box component={Link} to={`/shop?category=${id}`}
+    <Box component={Link} to={`/shopAll?categoryId=${id}`}
       sx={{ position: 'relative', display: 'block', flex: { xs: '0 0 150px', md: 'auto' }, height: { xs: 120, md: 182 }, borderRadius: 3, overflow: 'hidden', textDecoration: 'none', color: '#fff',
         '&:hover img': { transform: 'scale(1.06)' } }}>
       <Box component="img" src={image} alt={name} sx={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.4s ease' }} />
