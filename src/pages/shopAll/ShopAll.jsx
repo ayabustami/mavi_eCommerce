@@ -1,6 +1,6 @@
 import { Box, Pagination } from '@mui/material'
 import { useOutletContext } from 'react-router'
-import ShopProductCard from '../../components/products/productcard'
+import ShopProductCard from '../../components/products/Productcard'
 
 export default function ShopAll() {
   const { products, categories, page, pageCount, onPageChange } = useOutletContext()
@@ -15,7 +15,8 @@ export default function ShopAll() {
     </Box>
        <Pagination
           count={pageCount} page={page} color="primary" sx={{ display: 'flex', justifyContent: 'center', mt: 6 }}
-          onChange={(e, value) => onPageChange(value)} />
+          onChange={(e, value) => onPageChange(value)}
+           />
     </Box>
   </>
 }
