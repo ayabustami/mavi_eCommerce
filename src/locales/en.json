@@ -132,5 +132,28 @@
   "artisanText": "We work directly with makers for fair pay and authentic quality.",
   "packing": "Plastic-Free Packing",
   "packingText": "Every order ships in recyclable and compostable packaging."
+},
+"shop": {
+  "title": "Shop All",
+  "items": "items",
+  "subtitle": "Everything you need, and more! Explore a wide range of products that combine quality, style, and practicality to complement every aspect of your life.",
+  "sortBy": "Sort by",
+  "newest": "Newest",
+  "name": "Name",
+  "priceLow": "Price: Low to High",
+  "priceHigh": "Price: High to Low",
+  "topRated": "Top Rated",
+  "activeFilters": "Active filters",
+  "clearAll": "Clear all",
+  "filters": "Filters",
+  "reset": "Reset",
+  "category": "Category",
+  "price": "Price",
+  "priceRange": "Price Range",
+  "min": "Min",
+  "max": "Max",
+  "rating": "Rating",
+  "customerRating": "Customer Rating",
+  "above": "& up"
 }
 }

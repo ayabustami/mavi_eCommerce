@@ -1,5 +1,5 @@
-import { Alert, Box, Button, Chip, CircularProgress, MenuItem, Select, Typography } from '@mui/material'
-import { Outlet, useSearchParams } from 'react-router'
+import { Link,Alert, Box, Button, Checkbox, Chip, CircularProgress, FormControlLabel, MenuItem, Paper, Radio, Rating, Select, Slider, TextField, Typography } from '@mui/material'
+import {  NavLink, Outlet, useSearchParams } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import useHome from '../../components/hooks/GetHome'
 
@@ -52,10 +52,27 @@ export default function ShopLayout() {
     rating && { key: 'rating', label: `${t('shop.rating')}: ${rating}★+`, clear: { rating: null } },
   ].filter(Boolean)
 
-  return (
+    const low = Number(minPrice || bounds[0])
+    const high = Number(maxPrice || bounds[1])
+
+    const handleCategory = (id) => {
+      let newIds
+      if (categoryIds.includes(id)) {
+        newIds = categoryIds.filter((c) => c !== id)
+      } else {
+        newIds = [...categoryIds, id]
+      }
+      updateParams({ categoryId: newIds.join(',') })
+    }
+
+  return <>
     <Box sx={{ pt: 35, pb: 10, px: 5 }}>
-      <Box sx={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: 4, pb: 4, borderBottom: 1, borderColor: 'divider' }}>
+       <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, mb: 4 }}>
+            <Link component={NavLink} to="/" underline="hover" color="text.secondary" variant="caption"> {t('nav.home')} /</Link>
+            <Typography variant="caption" color="text.secondary"> {t('shop.title')}  </Typography>
+          </Box>
         <Box>
+          <Box sx={{ display: 'flex', flexDirection:'column',flexWrap: 'wrap', gap: 4, pb:5, borderBottom: 1, borderColor: 'divider' }}>
           <Typography variant="h1">
             {t('shop.title')}{' '}
             <Typography component="span" color="text.secondary">({products.length} {t('shop.items')})</Typography>
@@ -63,7 +80,7 @@ export default function ShopLayout() {
           <Typography variant="body2" color="text.secondary">{t('shop.subtitle')}</Typography>
         </Box>
 
-        <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 ,pt:3 }}>
           <Typography variant="body2" color="text.secondary">{t('shop.sortBy')}:</Typography>
           <Select size="small" value={sort} onChange={(e) => updateParams({ sort: e.target.value })} sx={{ minWidth: 180, borderRadius: 3 }}>
             {Object.keys(SORTS).map((key) => <MenuItem key={key} value={key}>{t(`shop.${key}`)}</MenuItem>)}
@@ -80,10 +97,43 @@ export default function ShopLayout() {
       )}
 
       <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '280px minmax(0, 1fr)' }, gap: 6, pt: 4 }}>
-       <Box></Box>
+        <Paper variant="outlined" sx={{ p: 4, borderRadius: 4, alignSelf: 'start' }}>
+          <Typography variant="h3">{t('shop.filters')}</Typography>
+          <Button onClick={resetFilters}>{t('shop.reset')}</Button>
 
+          <Typography sx={{ fontWeight: 600, mt: 4 }}>{t('shop.category')}</Typography>
+            {home.categories.map((c) => (
+            <Box>
+              <FormControlLabel
+                label={`${c.name} (${c.productsCount})`} control={<Checkbox checked={categoryIds.includes(c.id)} onChange={() => handleCategory(c.id)} />}/>
+            </Box>
+          ))}
+
+          <Typography sx={{ fontWeight: 600, mt: 4 }}>{t('shop.priceRange')}</Typography>
+          <Slider key={`${low}-${high}`} min={bounds[0]} max={bounds[1]}
+            defaultValue={[low, high]} valueLabelDisplay="auto"
+            onChangeCommitted={(e, value) => updateParams({ minPrice: value[0], maxPrice: value[1] })}/>
+          <Box sx={{ display: 'flex', gap: 2 }}>
+            <TextField type="number" size="small" label={t('shop.min')} value={minPrice || ''}
+              onChange={(e) => updateParams({ minPrice: e.target.value })} />
+            <TextField type="number" size="small" label={t('shop.max')} value={maxPrice || ''}
+              onChange={(e) => updateParams({ maxPrice: e.target.value })} />
+          </Box>
+
+          <Typography sx={{ fontWeight: 600, mt: 4 }}>{t('shop.customerRating')}</Typography>
+          {[4, 3].map((n) => (
+            <Box key={n}>
+              <FormControlLabel
+                label={<Rating value={n} readOnly size="small" />}
+                control={<Radio checked={rating === n} onChange={() => updateParams({ rating: n })} />}/>
+              <Typography variant="caption">
+                {t('shop.above')} ({products.filter((p) => p.rate >= n).length})
+              </Typography>
+            </Box>
+          ))}
+        </Paper>
         <Outlet context={{ products, categories: home.categories }} />
       </Box>
     </Box>
-  )
+  </>
 }
