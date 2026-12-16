@@ -4,8 +4,8 @@ import MailOutlinedIcon from '@mui/icons-material/MailOutlined'
 import ShareOutlinedIcon from '@mui/icons-material/ShareOutlined'
 import Logo from '../../logo/WhiteLogo'
 import { useTranslation } from 'react-i18next'
-import useCategories from '../../hooks/GetCategories'
 import {Link as CLink } from 'react-router'
+import useHome from '../../hooks/GetHome'
 
 
 
@@ -13,10 +13,10 @@ import {Link as CLink } from 'react-router'
 
 export default function MainFooter() {
 const { t } = useTranslation()
-const { categories } = useCategories()
-
+const { home } = useHome()
+const categories  = home?.categories ?? []
 const shopLinks = [
-  ...categories.slice(0, 4).map((c) => ({ label: c.name, to: `/shopAll?categoryId=${c.id}` }))]
+  ...categories.slice(0, 6).map((c) => ({ label: c.name, to: `/shopAll?categoryId=${c.id}` }))]
 
 
 const BOTTOM_LINKS = [t('footer.bottom.0'), t('footer.bottom.1'), t('footer.bottom.2')]
