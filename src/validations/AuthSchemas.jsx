@@ -33,3 +33,17 @@ export const resetPasswordSchema = yup.object({
     .matches(/[^A-Za-z0-9]/, "Must contain at least one special character"),
     confirmNewPassword: yup.string().oneOf([yup.ref('newPassword'), null], 'Passwords must match').required("Confirm new password is required"),
 })  
+
+export const changePasswordSchema = yup.object({
+ currentPassword: yup.string().required("Current password is required"),
+  newPassword: yup
+    .string()
+    .min(8, "Password must be at least 8 characters")
+    .required("New password is required"),
+
+  confirmNewPassword: yup
+    .string()
+    .oneOf([yup.ref("newPassword")], "Passwords do not match")
+    .required("Please confirm your password")
+
+}) 

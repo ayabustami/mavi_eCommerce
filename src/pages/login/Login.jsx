@@ -36,6 +36,7 @@ export default function Login() {
     }
     catch (error) {
       setServerError(t('auth.loginFailed'),{error});
+
     }
   }
   

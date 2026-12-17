@@ -67,7 +67,7 @@ export default function ProfileSideBar() {
                     <ListItemIcon><FavoriteBorderOutlinedIcon   sx={{ color: 'text.secondary','.active &': {color: 'primary.main'}}} fontSize="medium"/></ListItemIcon>
                     <ListItemText primary={t('profile.myWishlist')}/>
                 </ListItemButton>
-                <ListItemButton component={NavLink} sx={navLinkSx} to="/auth/reset-password">
+                <ListItemButton component={NavLink} sx={navLinkSx} to="/profile/changePassword">
                     <ListItemIcon><LockResetOutlinedIcon   sx={{ color: 'text.secondary','.active &': {color: 'primary.main'}}} fontSize="medium"/></ListItemIcon>
                     <ListItemText primary={t('profile.changePassword')}/>
                 </ListItemButton>

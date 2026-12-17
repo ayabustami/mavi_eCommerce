@@ -19,6 +19,7 @@ import ProfileAddress from '../pages/profile/ProfileAddress'
 import ProfileWishlist from '../pages/profile/ProfileWishlist'
 import ShopAll from '../pages/shopAll/ShopAll'
 import ShopLayout from '../layouts/shopAllLayout/ShopLayout'
+import ChangePassword from '../pages/profile/ChangePassword'
 
 
 const router = createBrowserRouter([
@@ -65,7 +66,12 @@ const router = createBrowserRouter([
               {
                 path:"wishList",
                 element:<ProfileWishlist/>
-              }
+              },
+              {
+                path:"changePassword",
+                element:<ChangePassword/>
+              },
+
             ],
           },
           {

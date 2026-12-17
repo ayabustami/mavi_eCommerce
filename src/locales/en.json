@@ -199,7 +199,14 @@
   "resendFailed": "Failed to resend the code. Please try again.",
   "forgotSubtitle": "Enter the email associated with your account, and we'll send you a verification code to reset your password.",
   "sendCode": "Send Code",
-  "sendFailed": "Failed to send the code. Please try again."
+  "sendFailed": "Failed to send the code. Please try again.",
+  "changePasswordTitle": "Change Password",
+  "changePasswordSubtitle": "Update your password to keep your account secure.",
+  "currentPassword": "Current Password",
+  "currentPasswordHint": "Enter your current password",
+  "saveChanges": "Save Changes",
+  "backToProfile": "Cancel",
+  "changePasswordFailed": "Failed to change password. Please try again."
 },
   "cart": {
     "title": "Shopping Cart",
