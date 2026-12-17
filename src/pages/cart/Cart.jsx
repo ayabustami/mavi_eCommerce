@@ -21,6 +21,7 @@ export default function Cart() {
     };
 
     const { data, isLoading, error } = useCart();
+    console.log(data);
     const token= UseAuthStore((state)=> state.Token);
 
     if (!token){
