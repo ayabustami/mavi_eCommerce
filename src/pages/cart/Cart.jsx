@@ -1,105 +1,73 @@
-import {Box ,Container ,Typography ,CircularProgress ,Alert ,Card ,CardMedia ,CardContent ,Grid ,Divider ,Stack, Button } from '@mui/material';
-import useCart from '../../components/hooks/GetCart';
-import { UseAuthStore } from '../../store/UseAuthStore';
+import { Box, Container, Typography, CircularProgress, Alert, Card, Grid, Stack, Button, LinearProgress } from '@mui/material';
 import { Link } from 'react-router';
+import { toast } from 'react-toastify';
+import useCart from '../../components/hooks/GetCart';
+import UseClearCart from '../../components/hooks/UseClearCart';
 import CartItems from '../../components/cart/CartItems';
 import CartSummary from '../../components/cart/CartSummary';
-import UseClearCart from '../../components/hooks/UseClearCart';
-import { toast } from 'react-toastify';
+import { UseAuthStore } from '../../store/UseAuthStore';
+import { useTranslation } from 'react-i18next';
 
 export default function Cart() {
-    const { mutate: clearCart, isPending } = UseClearCart();
-    const handleClearCart = () => {
-        clearCart(undefined, {
-            onSuccess: () => {
-                toast.success('Cart cleared successfully');
-            },
-            onError: () => {
-                toast.error('Failed to clear cart');
-            }
-        });
-    };
+    const { t } = useTranslation();
 
+    const token = UseAuthStore((state) => state.Token);
     const { data, isLoading, error } = useCart();
-    console.log(data);
-    const token= UseAuthStore((state)=> state.Token);
+    const { mutate: clearCart, isPending } = UseClearCart();
+    if (!data) {
+    return <Alert severity="error">Cart data is unavailable</Alert>;
+    }
+    console.log('Cart data:', data);
+    console.log('Cart items:', data?.items);
 
-    if (!token){
-        return<>
-        <Box sx={{textAlign: 'center', pt:30}}>
-            <Typography variant='h5' sx={{mb:2}}>
-                Please Login to view your cart
-            </Typography>
-            <Button component={Link} to= '/auth/login'>
-                Login
-            </Button>
+    if (!token) return (
+        <Box sx={{ textAlign: 'center', py: 30 }}>
+            <Typography variant="h5">{t('cart.loginRequired')}</Typography>
+            <Button component={Link} to="/auth/login">{t('cart.login')}</Button>
         </Box>
-        
-        </>
-    }
-    if (isLoading) {
-        return (
-            <Box sx={{display:"flex", justifyContent:"center", mt:10}}>
-                <CircularProgress />
-            </Box>
-        );
-    }
+    );
 
-    if (error) {
-        return (
-            <Alert severity="error">
-                {error.message}
-            </Alert>
-        );
-    }
+    if (isLoading) return <Box sx={{ textAlign: 'center', py: 30 }}><CircularProgress /></Box>;
+    if (error) return <Box sx={{ textAlign: 'center', py: 30 }}><Alert severity="error">{error.message}</Alert></Box>;
 
     const cartItems = data?.items ?? [];
+    if (cartItems.length === 0) return <Box sx={{ textAlign: 'center', py: 30 }}><Typography variant="h5">{t('cart.empty')}</Typography></Box>;
 
-    if (cartItems.length === 0) {
-        return (
-            <Container sx={{ py: 10, textAlign: 'center'  ,py: 30 }}>
-                <Typography variant="h5" fontWeight={700}>
-                    Your Cart is Empty
-                </Typography>
+    const handleClearCart = () => clearCart(undefined, {
+        onSuccess: () => toast.success(t('cart.clearSuccess')),
+        onError: () => toast.error(t('cart.clearError')),
+    });
 
-                <Typography color="text.secondary" mt={1}>
-                    You haven't added any products to your cart yet.
-                </Typography>
-            </Container>
-        );
-    }
-
-    
 
     return <>
-
-        <Container maxWidth="lg"  sx={{ py: 30 }}>
-            <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center',mb: 4 }}>
-                <Typography variant="h4" fontWeight={700}>
-                    Shopping Cart
-                </Typography>
-
-                <Button  color="error"  variant="outlined" onClick={handleClearCart}   disabled={isPending}>
-                    {isPending ? 'Clearing...' : 'Clear Cart'}
-                </Button>
-            </Box>
+        <Container maxWidth="lg" sx={{ py: 30 }}>
+            <Stack direction="row" sx={{ justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 2, mb: 4 }}>
+                <Box>
+                    <Typography variant="h1">{t('cart.title')}</Typography>
+                    <Typography variant="caption" color="text.secondary">
+                        {t('cart.itemsCount', { count: cartItems.length })}
+                    </Typography>                </Box>
+                <Stack direction="row" spacing={3}>
+                    <Button  color="error" variant='contained' onClick={handleClearCart} disabled={isPending}>
+                        {isPending ? t('cart.clearing') : t('cart.clearCart')} 
+                    </Button>
+                </Stack>
+            </Stack>
 
             <Grid container spacing={3}>
                 <Grid size={{ xs: 12, md: 8 }}>
                     <Stack spacing={2}>
-                        {cartItems.map((item) => (
-                                    <CartItems key={item.productId} item={item} />
-                                ))}
+                        {cartItems.map((item) => <CartItems key={item.productId} item={item} />)}
                     </Stack>
+                    <Button  color="warning" component={Link} variant="contained" to="/"> {t('cart.continueShopping')}</Button>
+
                 </Grid>
-                <Grid size={{ xs: 12, md: 4  }}>
-                    <Card sx={{ p: 5 ,mb:3 }}>
-                        <CartSummary cartItems={cartItems} />
+                <Grid size={{ xs: 12, md: 4 }}>
+                    <Card sx={{ p: 5 }}>
+                        <CartSummary cart={data} />
+
                     </Card>
-                    <Button  variant='contained' component={Link} to='/checkout' >Proceed to checkout</Button>
-
                 </Grid>
-
             </Grid>
         </Container>
     </>

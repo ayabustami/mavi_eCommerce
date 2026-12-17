@@ -200,5 +200,42 @@
   "forgotSubtitle": "Enter the email associated with your account, and we'll send you a verification code to reset your password.",
   "sendCode": "Send Code",
   "sendFailed": "Failed to send the code. Please try again."
-}
+},
+  "cart": {
+    "title": "Shopping Cart",
+    "itemsCount": "{{count}} items in your cart",
+    "loginRequired": "Please login to view your cart",
+    "login": "Login",
+    "empty": "Your cart is empty",
+    "continueShopping": "Continue Shopping",
+    "clearCart": "Clear Cart",
+    "clearing": "Clearing...",
+    "clearSuccess": "Cart cleared successfully",
+    "clearError": "Failed to clear cart",
+    "freeShippingMessage": "Add ${{amount}} more to unlock free shipping!",
+    "freeShippingUnlocked": "You unlocked free shipping!",
+    "subtotal": "Subtotal",
+    "estimatedShipping": "Estimated Shipping",
+    "calculatedAtCheckout": "Calculated at checkout",
+    "discount": "Discount",
+    "total": "Total",
+    "orderSummary": "Order Summary",
+    "promoCode": "Promo code",
+    "apply": "Apply",
+    "checkout": "Proceed to Checkout",
+    "remove": "Remove",
+    "itemRemoved": "Item removed from cart",
+    "removeError": "Failed to remove item from cart",
+    "placeOrder":"Place Order"
+    },
+    "checkout": {
+    "title": "Checkout",
+    "paymentMethod": "Payment Method",
+    "choosePaymentMethod": "Choose your payment method",
+    "creditDebitCard": "Credit / Debit Card",
+    "cashOnDelivery": "Cash on Delivery",
+    "payWhenArrives": "Pay when your order arrives.",
+    "secureGatewayMessage": "You will be redirected to the secure payment gateway.",
+    "paymentError": "Something went wrong. Please try again."
+  }
 }

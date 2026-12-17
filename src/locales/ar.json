@@ -196,6 +196,44 @@
   "forgotSubtitle": "أدخل البريد الإلكتروني المرتبط بحسابك، وسنرسل لك رمز تحقق لإعادة تعيين كلمة المرور.",
   "sendCode": "إرسال الرمز",
   "sendFailed": "فشل إرسال الرمز. حاول مرة أخرى."
-}
+},
+  "cart": {
+    "title": "سلة التسوق",
+    "itemsCount": "{{count}} منتجات في سلتك",
+    "loginRequired": "يرجى تسجيل الدخول لعرض سلة التسوق",
+    "login": "تسجيل الدخول",
+    "empty": "سلة التسوق فارغة",
+    "continueShopping": "متابعة التسوق",
+    "clearCart": "إفراغ السلة",
+    "clearing": "جارٍ إفراغ السلة...",
+    "clearSuccess": "تم إفراغ سلة التسوق بنجاح",
+    "clearError": "فشل إفراغ سلة التسوق",
+    "freeShippingMessage": "أضف {{amount}}$ أخرى للحصول على شحن مجاني!",
+    "freeShippingUnlocked": "تهانينا! حصلت على شحن مجاني",
+    "subtotal": "المجموع الفرعي",
+    "estimatedShipping": "تكلفة الشحن التقديرية",
+    "calculatedAtCheckout": "يتم احتسابها عند إتمام الطلب",
+    "discount": "الخصم",
+    "total": "الإجمالي",
+    "orderSummary": "ملخص الطلب",
+    "promoCode": "رمز الخصم",
+    "apply": "تطبيق",
+    "checkout": "المتابعة لإتمام الطلب",
+    "remove": "إزالة",
+    "itemRemoved": "تمت إزالة المنتج من السلة",
+    "removeError": "فشلت إزالة المنتج من السلة",
+    "placeOrder":"إتمام الطلب"
+  },
+  "checkout": {
+    "title": "إتمام الطلب",
+    "paymentMethod": "طريقة الدفع",
+    "choosePaymentMethod": "اختاري طريقة الدفع",
+    "creditDebitCard": "بطاقة ائتمان / بطاقة خصم",
+    "cashOnDelivery": "الدفع عند الاستلام",
+    "payWhenArrives": "الدفع عند وصول الطلب.",
+    "secureGatewayMessage": "سيتم تحويلك إلى بوابة الدفع الآمنة.",
+    "paymentError": "حدث خطأ ما. يرجى المحاولة مرة أخرى."
+  }
+
 }
   

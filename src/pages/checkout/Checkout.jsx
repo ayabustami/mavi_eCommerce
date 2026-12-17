@@ -1,84 +1,134 @@
-import { Alert, Box, Button, Card, CircularProgress, Container, FormControlLabel, FormLabel, Grid, Radio, RadioGroup, Stack, Typography } from "@mui/material";
+
+import {Alert, Box, Button, Card, CircularProgress, Container,FormControlLabel, FormLabel, Grid, Radio, RadioGroup, Stack, Typography, Divider} from "@mui/material";
 import useCart from "../../components/hooks/GetCart";
-import { UseAuthStore } from "../../store/UseAuthStore";
-import CartItems from "../../components/cart/CartItems";
 import CartSummary from "../../components/cart/CartSummary";
 import { useState } from "react";
 import UseCheckout from "../../components/hooks/UseCheckout";
-
+import { useTranslation } from "react-i18next";
 
 export default function Checkout() {
-  const { data, isLoading, error } = useCart()
-  const [paymentMethod , setPaymentMethod] =useState("Visa");
-  console.log(paymentMethod);
-  const {mutate:Checkout,isPending:isPlacingOrder ,isError}=UseCheckout();
+  const {t} = useTranslation();
+  const { data, isLoading, error } = useCart();
+  const [paymentMethod, setPaymentMethod] = useState("Visa");
+
+
+  const { mutate: Checkout, isPending: isPlacingOrder, isError } = UseCheckout();
+
   const handlePlaceOrder = () => {
-  Checkout(paymentMethod, {
-    onSuccess: (data) => {
-      if(paymentMethod=="Visa"){
-        window.location.href =data.url;
-        return;
-      }
-      console.log("Done", data);
-    },
-    onError: (error) => {
-      console.log("Failed", error);
-    },
-  });
-};
+    Checkout(paymentMethod, {
+      onSuccess: (data) => {
+        if (paymentMethod === "Visa") {
+          window.location.href = data.url;
+          return;
+        }
+        console.log("Done", data);
+      },
+      onError: (error) => {
+        console.log("Failed", error);
+      },
+    });
+  };
 
   if (isLoading) {
-        return (
-            <Box sx={{display:"flex", justifyContent:"center", mt:10}}>
-                <CircularProgress />
-            </Box>
-        );
-    }
+    return (
+      <Box sx={{ display: "flex", justifyContent: "center", mt: 10 }}>
+        <CircularProgress />
+      </Box>
+    );
+  }
 
-    if (error) {
-        return (
-            <Alert severity="error">
-                {error.message}
-            </Alert>
-        );
-    }
-  return <>
-  <Box sx={{py:'4'}}>
-    <Typography variant="h4" sx={{mb:4}}>Checkout</Typography>
-    <Container maxWidth="lg"  sx={{ py: 30 }}>
-            <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center',mb: 4 }}>
-                <Typography variant="h4" fontWeight={700}>
-                    Shopping Cart
+  if (error) {
+    return <Alert severity="error">{error.message}</Alert>;
+  }
+
+  return (
+    <Box sx={{ pt: 35, bgcolor: "#f5fafb", minHeight: "100vh" }}>
+      <Container maxWidth="lg">
+
+        <Typography variant="h4" fontWeight={700} sx={{pb:5}}>
+          {t("checkout.title")}
+        </Typography>
+
+        <Grid container spacing={3} ssx={{alignItems:"flex-start"}}>
+
+          <Grid size={{ xs: 12, md: 7 }}>
+            <Card sx={{ p: 3, borderRadius: 3 }}>
+
+              <Stack direction="row" spacing={1} sx={{alignItems:"center"  ,mb:3}}>
+                <Typography variant="h6" fontWeight={700}>
+                  {t("checkout.paymentMethod")}
                 </Typography>
+              </Stack>
 
-            </Box>
+              <FormLabel>
+                {t("checkout.choosePaymentMethod")}
+              </FormLabel>
 
-            <Grid container spacing={3}>
-                <Grid size={{ xs: 12, md: 8 }}>
-                    <Stack spacing={2}>
-                        {data?.items.map((item) => (
-                                    <CartItems key={item.productId} item={item} />
-                                ))}
-                    </Stack>
-                </Grid>
-                <Grid size={{ xs: 12, md: 4  }}>
-                    <Card sx={{ p: 5 ,mb:3 }}>
-                        <CartSummary cartItems={data?.items??[]} />
-                    </Card>
-                    <Card sx={{ p: 5 ,mb:3 }}>
-                      <FormLabel name="paymentMethodGroup" >Payment Method</FormLabel>
-                      <RadioGroup value={paymentMethod} onChange={(e=>setPaymentMethod(e.target.value))}>
-                          <FormControlLabel value="cashOnDelivery" control={<Radio/>} label="Cash on Delivery"/>
-                          <FormControlLabel value="Visa" control={<Radio/>} label="Visa"/>
-                      </RadioGroup>
-                      <Button  variant='contained' onClick={handlePlaceOrder} fullWidth> Place Order</Button> 
-                    </Card>
-                </Grid>
+              <RadioGroup value={paymentMethod} onChange={(e) => setPaymentMethod(e.target.value)} sx={{ gap: 2, mt: 2 }} >
+                <Box sx={{ border: "1px solid", borderColor: paymentMethod === "Visa" ? "primary.main" : "divider", borderRadius: 2, p: 2, bgcolor: paymentMethod === "Visa" ? "#f0fafa" : "white"}}>
+                  <FormControlLabel value="Visa" control={<Radio />}
+                  label={
+                      <Stack direction="row" spacing={2}>
+                        <Typography fontWeight={600}>
+                          {t("checkout.creditDebitCard")}
+                        </Typography>
+                        <Typography fontWeight={800} color="#1a4d8f">
+                          VISA
+                        </Typography>
+                        <Typography fontWeight={800} color="#c23b50">
+                          MC
+                        </Typography>
+                      </Stack>
+                    }
+                  />
 
-            </Grid>
-        </Container>
-        
-  </Box>
-  
-  </>
+                  {paymentMethod === "Visa" && (
+                    <Alert severity="info" sx={{ mt: 2 }}>
+                     {t("checkout.secureGatewayMessage")}.
+                    </Alert>
+                  )}
+                </Box>
+
+                <Box  sx={{
+                    border: "1px solid", borderColor: paymentMethod === "cashOnDelivery" ? "primary.main" : "divider", borderRadius: 2,
+                    p: 2,  bgcolor: paymentMethod === "cashOnDelivery" ? "#f0fafa" : "white",
+                  }} >
+                  <FormControlLabel  value="cashOnDelivery" control={<Radio />}
+                    label={
+                      <Box>
+                        <Typography fontWeight={600}>
+                          {t("checkout.cashOnDelivery")}
+                        </Typography>
+                        <Typography variant="caption" color="text.secondary">
+                          {t("checkout.payWhenArrives")}
+                        </Typography>
+                      </Box>
+                    }
+                  />
+                </Box>
+              </RadioGroup>
+
+              {isError && (
+                <Alert severity="error" sx={{ mt: 2 }}>
+                  {t("checkout.paymentError")}
+                </Alert>
+              )}
+
+
+            </Card>
+          </Grid>
+
+          <Grid size={{ xs: 12, md: 5 }}>
+            <Card sx={{ p: 3, borderRadius: 3 }}>
+              <CartSummary cart={data} />
+              <Button variant="contained" fullWidth onClick={handlePlaceOrder} sx={{ py: 1.5, fontWeight: 700 }}  disabled={isPlacingOrder}>
+               {isPlacingOrder ? <CircularProgress size={24} /> : t('cart.placeOrder')}
+                </Button>
+            </Card>
+          </Grid>
+
+        </Grid>
+      </Container>
+    </Box>
+  );
 }

@@ -1,84 +1,58 @@
 
-import { Box, Card, CardContent, IconButton, Typography } from '@mui/material';
-import UseUpdateCart from '../hooks/UseUpdateCart.';
-import RemoveIcon from '@mui/icons-material/Remove'
-import AddIcon from '@mui/icons-material/Add'
-import DeleteIcon from '@mui/icons-material/Delete';
-import UseRemoveItemCart from '../hooks/UseRemoveItemCart';
-import { red } from '@mui/material/colors';
+import DeleteOutlineOutlinedIcon from '@mui/icons-material/DeleteOutlineOutlined';
+import { Box, Card, IconButton, Typography, Button, Stack, Chip } from '@mui/material';
+import RemoveIcon from '@mui/icons-material/Remove';
+import AddIcon from '@mui/icons-material/Add';
 import { toast } from 'react-toastify';
-import { ToastContainer } from 'react-toastify';
-
-
+import UseUpdateCart from '../hooks/UseUpdateCart.';
+import UseRemoveItemCart from '../hooks/UseRemoveItemCart';
+import { useTranslation } from 'react-i18next';
 
 export default function CartItems({ item }) {
-    const {mutate: updateCart ,isPending} = UseUpdateCart();
-    const {mutate: deleteItemCart ,isPending:RemoveIsPending} = UseRemoveItemCart();
-    const handleIncrease=()=>{
-        updateCart({productId: item.productId ,count :item.count + 1})
-    }
-    const handleDecrease=()=>{
-        updateCart({productId: item.productId ,count :item.count - 1})
-    }
-    const handleDelete = () => {
-    deleteItemCart(
-        { productId: item.productId },
-        {
-            onSuccess: () => {
-                toast.success('Item removed from cart');
-            },
-            onError: () => {
-                toast.error('Failed to remove item from cart');
-            }
-        }
-        );
-    };
+     const { t } = useTranslation();
     
+    const { mutate: updateCart, isPending } = UseUpdateCart();
+    const { mutate: deleteItemCart, isPending: removeIsPending } = UseRemoveItemCart();
 
-    return (
-        <>
-                    <ToastContainer position="top-right" autoClose={3000} />
+    const changeCount = (count) => updateCart({ productId: item.productId, count });
+    const handleDelete = () => deleteItemCart({ productId: item.productId }, {
+        onSuccess: () => toast.success(t('cart.itemRemoved')),
+        onError: () => toast.error(t('cart.removeError'))
 
-                    <Card key={item.productId}
-                        sx={{ display: 'flex', p: 2 }}
-                    >
-                        <CardContent sx={{ flex: 1 }}>
-                            <Typography variant="h6" fontWeight={600}>
-                                {item.productName}
-                            </Typography>
+    });
 
-                            <Typography color="text.secondary" mt={1}>
-                                Quantity: {item.count}
-                            </Typography>
-
-                            <Typography color="primary" fontWeight={700} mt={1}>
-                                ${item.price}
-                            </Typography>
-                        </CardContent>
-                        <Box sx={{display :'flex' ,  alignItems : 'center' , border : 1 , borderColor :'grey.400', borderRadius:1 , m:5 ,height:40 ,width:80}}>
-                            <IconButton onClick={handleDecrease} disabled={isPending || item.count==1 }>
-                                <RemoveIcon fontSize='small'/>
-                            </IconButton>
-                            <Typography >{item.count}</Typography>
-                            <IconButton onClick={handleIncrease} disabled={isPending }>
-                                <AddIcon fontSize='small'/>
-                            </IconButton>
-                        </Box>
-
-                        <Box sx={{ display: 'flex', alignItems: 'center' }}>
-                            <Typography fontWeight={700}>
-                                ${item.totalPrice}
-                            </Typography>
-                        </Box>
-                        <Box sx={{ display: 'flex', alignItems: 'center' }}>
-                            <IconButton onClick={handleDelete} disabled={RemoveIsPending  }>
-                                <DeleteIcon fontSize='small' sx={{ color: red }} />
-                            </IconButton>
-                        </Box>
-
-                    </Card>
-                
-            
-        </>
-    );
+    return <>
+        <Card sx={{ display: 'flex', gap: 3, p: 3 }}>
+            {item.productImage && (
+                <Box component="img" src={item.productImage} alt={item.productName}
+                    sx={{ width: 90, height: 90, objectFit: 'contain', borderRadius: 2 }} />
+            )}
+            <Box sx={{ flex: 1, alignSelf: 'center' }}>
+                <Typography sx={{ fontWeight: 600 }}>{item.productName}</Typography>
+                <Stack direction="row" sx={{ alignItems: 'center', gap: 2, mt: 1 }}>
+                    <Typography sx={{ fontWeight: 600 }}>${item.finalPrice}</Typography>
+                    {item.discount > 0 && <>
+                        <Typography variant="caption" color="text.secondary" sx={{ textDecoration: 'line-through' }}>${item.price}</Typography>
+                        <Chip size="small" color="error" label={`-${item.discount}%`} />
+                    </>}
+                </Stack>
+            </Box>
+            <Stack sx={{ alignItems: 'flex-end', gap: 1 }}>
+                <Typography variant="caption" color="text.secondary">{t('cart.subtotal')}</Typography>
+                <Typography sx={{ fontWeight: 600 }}>${item.totalPrice}</Typography>
+                <Box sx={{ display: 'flex', alignItems: 'center', border: 1, borderColor: 'divider', borderRadius: 2 }}>
+                    <IconButton size="small" onClick={() => changeCount(item.count - 1)} disabled={isPending || item.count <= 1}>
+                        <RemoveIcon fontSize="small" />
+                    </IconButton>
+                    <Typography sx={{ px: 3 }}>{item.count}</Typography>
+                    <IconButton size="small" onClick={() => changeCount(item.count + 1)} disabled={isPending}>
+                        <AddIcon fontSize="small" />
+                    </IconButton>
+                </Box>
+                <Button size="small" color="inherit" startIcon={<DeleteOutlineOutlinedIcon />} onClick={handleDelete} disabled={removeIsPending}>
+                    {t('cart.remove')}
+                </Button>
+            </Stack>
+        </Card>
+    </>
 }
