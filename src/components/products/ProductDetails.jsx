@@ -34,7 +34,7 @@ export default function ProductDetails() {
     const inStock=product.quantity >0;
     const total = (Number(product.price) * quantity).toFixed(2);
 
-    
+    console.log(product)
 
     if (isLoading) {
         return <>
@@ -152,7 +152,7 @@ export default function ProductDetails() {
 
             </Grid>   
             <ReviewsItem  reviews={product.reviews } rate={product.rate} />
-            <RelatedProducts />
+            <RelatedProducts categoryId={product.categoryId } currentId={product.id} />
 
          </Box>
     </Box>

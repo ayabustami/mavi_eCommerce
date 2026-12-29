@@ -76,8 +76,8 @@ export default function VerifyCode() {
             <Grid container spacing={3}>
                 <Grid size={12}>
                 <Typography variant="body2" component="h3" gutterBottom sx={{fontWeight:600}}>{t('auth.code')}</Typography>
-                <TextField fullWidth variant="outlined" placeholder="000000"
-                slotProps={{ htmlInput: { inputMode:'numeric', maxLength:6, style:{ textAlign:'center', fontSize:24, fontWeight:600, letterSpacing:'0.5em', height:'auto', padding:'12px 14px' } } }}
+                <TextField fullWidth variant="outlined" placeholder="0000"
+                slotProps={{ htmlInput: { inputMode:'numeric', maxLength:4, style:{ textAlign:'center', fontSize:24, fontWeight:600, letterSpacing:'0.5em', height:'auto', padding:'12px 14px' } } }}
                 {...register("code")} error={!!errors.code} helperText={errors.code?.message}
                 />
                 </Grid>

@@ -12,6 +12,7 @@ export default function UseCheckout() {
     mutationFn:checkout,
     onSuccess:()=>{
       queryClient.invalidateQueries({queryKey:['cart']});
+      queryClient.invalidateQueries({queryKey:['profile']});
       
     }
   })

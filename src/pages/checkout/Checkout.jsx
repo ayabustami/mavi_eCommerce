@@ -5,13 +5,16 @@ import CartSummary from "../../components/cart/CartSummary";
 import { useState } from "react";
 import UseCheckout from "../../components/hooks/UseCheckout";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router";
 
 export default function Checkout() {
   const {t} = useTranslation();
   const { data, isLoading, error } = useCart();
   const [paymentMethod, setPaymentMethod] = useState("Visa");
+  const navigate=useNavigate();
+  const emptyCart = !data?.items?.length
 
-
+  
   const { mutate: Checkout, isPending: isPlacingOrder, isError } = UseCheckout();
 
   const handlePlaceOrder = () => {
@@ -21,7 +24,7 @@ export default function Checkout() {
           window.location.href = data.url;
           return;
         }
-        console.log("Done", data);
+        navigate("/profile/orders"); 
       },
       onError: (error) => {
         console.log("Failed", error);
@@ -93,7 +96,7 @@ export default function Checkout() {
                     border: "1px solid", borderColor: paymentMethod === "cashOnDelivery" ? "primary.main" : "divider", borderRadius: 2,
                     p: 2,  bgcolor: paymentMethod === "cashOnDelivery" ? "#f0fafa" : "white",
                   }} >
-                  <FormControlLabel  value="cashOnDelivery" control={<Radio />}
+                  <FormControlLabel  value="Cash" control={<Radio />}
                     label={
                       <Box>
                         <Typography fontWeight={600}>
@@ -121,7 +124,7 @@ export default function Checkout() {
           <Grid size={{ xs: 12, md: 5 }}>
             <Card sx={{ p: 3, borderRadius: 3 }}>
               <CartSummary cart={data} />
-              <Button variant="contained" fullWidth onClick={handlePlaceOrder} sx={{ py: 1.5, fontWeight: 700 }}  disabled={isPlacingOrder}>
+              <Button variant="contained" fullWidth onClick={handlePlaceOrder} sx={{ py: 1.5, fontWeight: 700 }}  disabled={isPlacingOrder || emptyCart}>
                {isPlacingOrder ? <CircularProgress size={24} /> : t('cart.placeOrder')}
                 </Button>
             </Card>
