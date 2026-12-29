@@ -45,7 +45,7 @@ export default function Checkout() {
   }
 
   return (
-    <Box sx={{ pt: 35, bgcolor: "#f5fafb", minHeight: "100vh" }}>
+    <Box sx={{ pt: 35, bgcolor: "background.default", minHeight: "100vh" }}>
       <Container maxWidth="lg">
 
         <Typography variant="h4" fontWeight={700} sx={{pb:5}}>
@@ -68,7 +68,7 @@ export default function Checkout() {
               </FormLabel>
 
               <RadioGroup value={paymentMethod} onChange={(e) => setPaymentMethod(e.target.value)} sx={{ gap: 2, mt: 2 }} >
-                <Box sx={{ border: "1px solid", borderColor: paymentMethod === "Visa" ? "primary.main" : "divider", borderRadius: 2, p: 2, bgcolor: paymentMethod === "Visa" ? "#f0fafa" : "white"}}>
+                <Box sx={{ border: "1px solid", borderColor: paymentMethod === "Visa" ? "primary.main" : "divider", borderRadius: 2, p: 2, bgcolor: paymentMethod === "Visa" ? "background.paper" : "background.default"}}>
                   <FormControlLabel value="Visa" control={<Radio />}
                   label={
                       <Stack direction="row" spacing={2}>
@@ -91,10 +91,11 @@ export default function Checkout() {
                     </Alert>
                   )}
                 </Box>
+                
 
                 <Box  sx={{
-                    border: "1px solid", borderColor: paymentMethod === "cashOnDelivery" ? "primary.main" : "divider", borderRadius: 2,
-                    p: 2,  bgcolor: paymentMethod === "cashOnDelivery" ? "#f0fafa" : "white",
+                    border: "1px solid", borderColor: paymentMethod === "Cash" ? "primary.main" : "divider", borderRadius: 2,
+                    p: 2,  bgcolor: paymentMethod === "Cash" ? "background.paper" : "background.default",
                   }} >
                   <FormControlLabel  value="Cash" control={<Radio />}
                     label={
