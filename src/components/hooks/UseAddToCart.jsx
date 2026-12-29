@@ -3,9 +3,9 @@ import AuthAxiosInsnatce from '../../api/AuthAxiosInstance';
 
 export default function UseAddToCart() {
     const queryClient=useQueryClient();
-    const addToCart =async(productId)=>{
+    const addToCart =async({productId: id, count: count})=>{
         const response = await AuthAxiosInsnatce.post(`Carts`,
-            {ProductId : productId ,Count:1} );
+            {ProductId : id ,Count:count} );
             return response.data;
     }
   return useMutation({

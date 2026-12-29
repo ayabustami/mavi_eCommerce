@@ -59,7 +59,7 @@ export default function ProductDetails() {
                 return;
             }
             
-                addToCart(id,{
+                addToCart({productId: id, count: quantity},{
                     onSuccess :()=>{
                         toast.success(t('product.addedToCart'));
                     },
