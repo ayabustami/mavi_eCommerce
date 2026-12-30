@@ -23,7 +23,7 @@ export default function ProductItem({ product }) {
                   return;
               }
               
-                  addToCart(id,{
+                  addToCart({productId: id, count: 1},{
                       onSuccess :()=>{
                           toast.success(t('product.addedToCart'));
                       },

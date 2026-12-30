@@ -14,9 +14,7 @@ export default function Cart() {
     const token = UseAuthStore((state) => state.Token);
     const { data, isLoading, error } = useCart();
     const { mutate: clearCart, isPending } = UseClearCart();
-    if (!data) {
-    return <Alert severity="error">Cart data is unavailable</Alert>;
-    }
+   
     console.log('Cart data:', data);
     console.log('Cart items:', data?.items);
 
@@ -29,7 +27,9 @@ export default function Cart() {
 
     if (isLoading) return <Box sx={{ textAlign: 'center', py: 30 }}><CircularProgress /></Box>;
     if (error) return <Box sx={{ textAlign: 'center', py: 30 }}><Alert severity="error">{error.message}</Alert></Box>;
-
+    if (!data) {
+        return <Alert severity="error">Cart data is unavailable</Alert>;
+        }
     const cartItems = data?.items ?? [];
     if (cartItems.length === 0) return <Box sx={{ textAlign: 'center', py: 30 }}><Typography variant="h5">{t('cart.empty')}</Typography></Box>;
 

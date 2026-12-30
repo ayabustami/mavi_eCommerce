@@ -24,7 +24,7 @@ export default function ShopProductCard({ product , categories =[]}) {
       navigate('/auth/login')
       return
     }
-    addToCart(id, {
+    addToCart({productId: id, count: 1},{
       onSuccess: () => toast.success(t('product.addedToCart')),
       onError: (error) => toast.error(error.message || t('product.addedToCartError')),
     })
